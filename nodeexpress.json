@@ -1,0 +1,2113 @@
+{
+
+  "express route basic": {
+    "prefix": "xroute",
+    "body": [
+      "const express = require('express');",
+      "const router = express.Router();",
+      "",
+      "// @route   ${1|GET,POST,PUT,DELETE|} /${2:path}",
+      "// @desc    ${3:Description}",
+      "// @access  ${4|public,private|}",
+      "router.${1:get}('/${2:path}', (req, res) => {",
+      "  res.send('${3:Description}');",
+      "});",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Basic Express route file"
+  },
+
+  "express route with controller": {
+    "prefix": "xroutec",
+    "body": [
+      "const express = require('express');",
+      "const router = express.Router();",
+      "const ${1:controllerName} = require('../controllers/${1:controllerName}');",
+      "",
+      "// @route   ${2|GET,POST,PUT,DELETE|} /${3:path}",
+      "// @desc    ${4:Description}",
+      "router.${2:get}('/${3:path}', ${1:controllerName}.${5:method});",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Express route with controller function"
+  },
+
+  "express route with middleware": {
+    "prefix": "xroutemw",
+    "body": [
+      "const express = require('express');",
+      "const router = express.Router();",
+      "const ${1:middleware} = require('../middleware/${1:middleware}');",
+      "",
+      "router.${2|get}('/${3:path}', ${1:middleware}, (req, res) => {",
+      "  res.send('${4:Protected route}');",
+      "});",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Express route with middleware"
+  },
+
+  "express restful resource routes": {
+    "prefix": "xrresource",
+    "body": [
+      "const express = require('express');",
+      "const router = express.Router();",
+      "",
+      "// GET all",
+      "router.get('/', (req, res) => {",
+      "  res.send('Get all ${1:resources}');",
+      "});",
+      "",
+      "// GET one",
+      "router.get('/:id', (req, res) => {",
+      "  res.send('Get ${1:resource} by id');",
+      "});",
+      "",
+      "// POST create",
+      "router.post('/', (req, res) => {",
+      "  res.send('Create ${1:resource}');",
+      "});",
+      "",
+      "// PUT update",
+      "router.put('/:id', (req, res) => {",
+      "  res.send('Update ${1:resource}');",
+      "});",
+      "",
+      "// DELETE remove",
+      "router.delete('/:id', (req, res) => {",
+      "  res.send('Delete ${1:resource}');",
+      "});",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Full RESTful routes for a resource"
+  },
+
+  "express route with params": {
+    "prefix": "xroutep",
+    "body": [
+      "router.get('/:${1:param}', (req, res) => {",
+      "  const { ${1:param} } = req.params;",
+      "  res.json({ ${1:param} });",
+      "});"
+    ],
+    "description": "Express route with route params"
+  },
+
+  "express route with query": {
+    "prefix": "xrouteq",
+    "body": [
+      "router.get('/', (req, res) => {",
+      "  const { ${1:queryParam} } = req.query;",
+      "  res.json({ ${1:queryParam} });",
+      "});"
+    ],
+    "description": "Express route with query params"
+  },
+
+  "express async route": {
+    "prefix": "xroutea",
+    "body": [
+      "router.${1|get}('/${2:path}', async (req, res, next) => {",
+      "  try {",
+      "    ${3:// logic}",
+      "  } catch (err) {",
+      "    next(err);",
+      "  }",
+      "});"
+    ],
+    "description": "Express route with async handler and error catching"
+  },
+
+  "express modular router export": {
+    "prefix": "xrmod",
+    "body": [
+      "const express = require('express');",
+      "const router = express.Router();",
+      "",
+      "${1:// routes here}",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Express modular router export pattern"
+  },
+
+  "express route with validation": {
+    "prefix": "xroutev",
+    "body": [
+      "const { body } = require('express-validator');",
+      "",
+      "router.post('/${1:path}', [",
+      "  body('${2:field}').notEmpty().withMessage('${2:field} is required'),",
+      "], (req, res) => {",
+      "  // handle request",
+      "});"
+    ],
+    "description": "Express route with express-validator middleware"
+  },
+
+  "express 404 route": {
+    "prefix": "x404",
+    "body": [
+      "router.all('*', (req, res) => {",
+      "  res.status(404).json({ message: 'Route Not Found' });",
+      "});"
+    ],
+    "description": "Wildcard 404 route for unknown endpoints"
+  },
+
+  "express route file upload": {
+    "prefix": "xrfile",
+    "body": [
+      "const multer = require('multer');",
+      "const upload = multer({ dest: '${1:uploads}/' });",
+      "",
+      "router.post('/${2:upload}', upload.single('${3:file}'), (req, res) => {",
+      "  res.json({ file: req.file });",
+      "});"
+    ],
+    "description": "Express route for file upload using multer"
+  },
+
+  "express advanced resource routes": {
+    "prefix": "xrouteadv",
+    "body": [
+      "const express = require('express');",
+      "const ${1:resource}Controller = require('../Controllers/${1:resource}Controller');",
+      "const router = express.Router();",
+      "const authController = require('../Controllers/authController');",
+      "",
+      "// Standard CRUD",
+      "router",
+      "  .route('/')",
+      "  .get(${1:resource}Controller.getAll${2:Resources})",
+      "  .post(${1:resource}Controller.create${2:Resource});",
+      "",
+      "// User-specific CRUD",
+      "router",
+      "  .route('/user/')",
+      "  .get(${1:resource}Controller.getAll${2:Resources}C)",
+      "  .post(${1:resource}Controller.create${2:Resource});",
+      "",
+      "// Single Resource CRUD",
+      "router",
+      "  .route('/:id')",
+      "  .get(${1:resource}Controller.getOne${2:Resource})",
+      "  .put(${1:resource}Controller.UpdateOne)",
+      "  .delete(${1:resource}Controller.deleteOne);",
+      "",
+      "// Payment Route",
+      "router.post('/payment', ${1:resource}Controller.processPayment);",
+      "",
+      "// Custom Actions",
+      "router.route('/:id/accept').post(${1:resource}Controller.accept${2:Resource});",
+      "router.route('/:id/reject').post(${1:resource}Controller.reject${2:Resource});",
+      "router.route('/:id/startauction').post(${1:resource}Controller.startAuction);",
+      "",
+      "// Protect routes below this line",
+      "router.use(authController.protect);",
+      "",
+      "// Image Upload Route",
+      "router.post(",
+      "  '/upload${2:resource}',",
+      "  ${1:resource}Controller.uploadImagesArray,",
+      "  ${1:resource}Controller.resizePerfumePhotos,",
+      "  ${1:resource}Controller.create${2:Resource}",
+      ");",
+      "",
+      "module.exports = router;"
+    ],
+    "description": "Advanced Express router file with full REST, custom actions, middleware, and file upload"
+  },
+
+  "express custom action route": {
+    "prefix": "xroutecustom",
+    "body": [
+      "router.route('/:id/${1:action}').post(${2:resource}Controller.${1:action}${3:Resource});"
+    ],
+    "description": "Express custom action (accept/reject/startauction) POST route"
+  },
+
+  "express route with upload and protect": {
+    "prefix": "xrouteupload",
+    "body": [
+      "router.use(authController.protect);",
+      "router.post(",
+      "  '/upload${1:Resource}',",
+      "  ${2:resource}Controller.uploadImagesArray,",
+      "  ${2:resource}Controller.resizePerfumePhotos,",
+      "  ${2:resource}Controller.create${1:Resource}",
+      ");"
+    ],
+    "description": "Express route for file upload with auth middleware"
+  },
+
+  "express chained route CRUD": {
+    "prefix": "xroutechain",
+    "body": [
+      "router",
+      "  .route('/${1:path}')",
+      "  .get(${2:controller}.getAll${3:Resources})",
+      "  .post(${2:controller}.create${3:Resource});",
+      "",
+      "router",
+      "  .route('/${1:path}/:id')",
+      "  .get(${2:controller}.getOne${3:Resource})",
+      "  .put(${2:controller}.UpdateOne)",
+      "  .delete(${2:controller}.deleteOne);"
+    ],
+    "description": "Express router chained CRUD pattern"
+  },
+
+
+  "route get post": {
+    "prefix": "xrgetpost",
+    "body": [
+      "router",
+      "  .route('/${1:path}')",
+      "  .get(${2:controller}.${3:getAll})",
+      "  .post(${2:controller}.${4:create});"
+    ],
+    "description": "Route chaining for GET and POST"
+  },
+  "route get put delete": {
+    "prefix": "xrgetputdel",
+    "body": [
+      "router",
+      "  .route('/${1:path}/:id')",
+      "  .get(${2:controller}.${3:getOne})",
+      "  .put(${2:controller}.${4:update})",
+      "  .delete(${2:controller}.${5:delete});"
+    ],
+    "description": "Route chaining for GET, PUT, DELETE (by id)"
+  },
+
+  "route get": {
+    "prefix": "xrget",
+    "body": [
+      "router.get('/${1:path}', ${2:controller}.${3:get});"
+    ],
+    "description": "GET route"
+  },
+  "route post": {
+    "prefix": "xrpost",
+    "body": [
+      "router.post('/${1:path}', ${2:controller}.${3:create});"
+    ],
+    "description": "POST route"
+  },
+  "route put": {
+    "prefix": "xrput",
+    "body": [
+      "router.put('/${1:path}/:id', ${2:controller}.${3:update});"
+    ],
+    "description": "PUT route by id"
+  },
+  "route delete": {
+    "prefix": "xrdel",
+    "body": [
+      "router.delete('/${1:path}/:id', ${2:controller}.${3:delete});"
+    ],
+    "description": "DELETE route by id"
+  },
+
+  "route custom post": {
+    "prefix": "xrcustomp",
+    "body": [
+      "router.post('/${1:path}/:${2:id}/${3:action}', ${4:controller}.${5:handler});"
+    ],
+    "description": "POST for custom action on id"
+  },
+
+  "route custom get": {
+    "prefix": "xrcustomg",
+    "body": [
+      "router.get('/${1:path}/:${2:id}/${3:action}', ${4:controller}.${5:handler});"
+    ],
+    "description": "GET for custom action on id"
+  },
+
+  "route with auth": {
+    "prefix": "xrwithauth",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, ${3:controller}.${4:handler});"
+    ],
+    "description": "Route protected by auth middleware"
+  },
+
+  "route with mws": {
+    "prefix": "xrmws",
+    "body": [
+      "router.${1|get}('/${2:path}', [${3:mw1}, ${4:mw2}], ${5:controller}.${6:handler});"
+    ],
+    "description": "Route with multiple middlewares"
+  },
+
+  "route upload": {
+    "prefix": "xrupload",
+    "body": [
+      "router.post('/${1:upload}', ${2:controller}.uploadImagesArray, ${2:controller}.resizeImages, ${2:controller}.create${3:Resource});"
+    ],
+    "description": "POST upload route with two middlewares"
+  },
+
+  "route 404": {
+    "prefix": "xr404",
+    "body": [
+      "router.all('*', (req, res) => res.status(404).json({ message: 'Route Not Found' }));"
+    ],
+    "description": "Wildcard 404 route"
+  },
+
+  "route param": {
+    "prefix": "xrparam",
+    "body": [
+      "router.${1|get}('/${2:path}/:${3:id}', ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with :id param"
+  },
+
+  "route query": {
+    "prefix": "xrquery",
+    "body": [
+      "router.${1|get}('/${2:path}', (req, res) => {",
+      "  const { ${3:param} } = req.query;",
+      "  // ...",
+      "});"
+    ],
+    "description": "Route with query param"
+  },
+
+  "route async": {
+    "prefix": "xrasync",
+    "body": [
+      "router.${1|get}('/${2:path}', async (req, res, next) => {",
+      "  try {",
+      "    ${3:// logic}",
+      "  } catch (err) {",
+      "    next(err);",
+      "  }",
+      "});"
+    ],
+    "description": "Async route handler"
+  },
+
+  "route validate": {
+    "prefix": "xrval",
+    "body": [
+      "router.post('/${1:path}', [${2:validator}], ${3:controller}.${4:create});"
+    ],
+    "description": "Route with validator"
+  },
+
+  "route patch": {
+    "prefix": "xrpatch",
+    "body": [
+      "router.patch('/${1:path}/:${2:id}', ${3:controller}.${4:patch});"
+    ],
+    "description": "PATCH route"
+  },
+
+  "route bulk": {
+    "prefix": "xrbulk",
+    "body": [
+      "router.post('/${1:path}/bulk', ${2:controller}.${3:bulkHandler});"
+    ],
+    "description": "Bulk POST route"
+  },
+
+  "route status": {
+    "prefix": "xrstatus",
+    "body": [
+      "router.post('/${1:path}/:${2:id}/status', ${3:controller}.${4:statusHandler});"
+    ],
+    "description": "POST status change"
+  },
+
+  "route filter": {
+    "prefix": "xrfilter",
+    "body": [
+      "router.get('/${1:path}', ${2:controller}.${3:listWithFilter});"
+    ],
+    "description": "GET list with filter"
+  },
+
+  "route paginate": {
+    "prefix": "xrpagination",
+    "body": [
+      "router.get('/${1:path}', ${2:controller}.${3:listWithPagination});"
+    ],
+    "description": "GET list with pagination"
+  },
+
+  "route download": {
+    "prefix": "xrdownload",
+    "body": [
+      "router.get('/${1:path}/:${2:id}/download', ${3:controller}.${4:download});"
+    ],
+    "description": "GET file download"
+  },
+
+  "route role": {
+    "prefix": "xrrole",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.restrictTo('${3:role}'), ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with role restriction"
+  },
+
+  "route soft delete": {
+    "prefix": "xrsoftdel",
+    "body": [
+      "router.delete('/${1:path}/:${2:id}/soft', ${3:controller}.${4:softDelete});"
+    ],
+    "description": "Soft DELETE route"
+  },
+
+  "route restore": {
+    "prefix": "xrrestore",
+    "body": [
+      "router.patch('/${1:path}/:${2:id}/restore', ${3:controller}.${4:restore});"
+    ],
+    "description": "PATCH restore route"
+  },
+
+  "route stats": {
+    "prefix": "xrstats",
+    "body": [
+      "router.get('/${1:path}/stats', ${2:controller}.${3:stats});"
+    ],
+    "description": "GET stats route"
+  },
+
+  "route toggle active": {
+    "prefix": "xrtoggle",
+    "body": [
+      "router.patch('/${1:path}/:${2:id}/toggle', ${3:controller}.${4:toggleActive});"
+    ],
+    "description": "PATCH toggle active"
+  },
+
+  "route export": {
+    "prefix": "xrexport",
+    "body": [
+      "router.get('/${1:path}/export', ${2:controller}.${3:exportData});"
+    ],
+    "description": "GET export data"
+  },
+
+  "route mw ctrl": {
+    "prefix": "xrmwctrl",
+    "body": [
+      "router.${1|get}('/${2:path}', ${3:middleware}, ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with single custom middleware"
+  },
+
+  "route login": {
+    "prefix": "xrlogin",
+    "body": [
+      "router.post('/login', authController.login);"
+    ],
+    "description": "Login route"
+  },
+
+  "route logout": {
+    "prefix": "xrlogout",
+    "body": [
+      "router.get('/logout', authController.logout);"
+    ],
+    "description": "Logout route"
+  },
+
+  "route register": {
+    "prefix": "xrregister",
+    "body": [
+      "router.post('/register', authController.register);"
+    ],
+    "description": "Register route"
+  },
+
+  "route reset password": {
+    "prefix": "xrresetpw",
+    "body": [
+      "router.post('/reset-password', authController.resetPassword);"
+    ],
+    "description": "Reset password route"
+  },
+
+
+  "route protect": {
+    "prefix": "xrprotect",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, ${3:controller}.${4:handler});"
+    ],
+    "description": "Route with protect middleware"
+  },
+
+  "route check logged in": {
+    "prefix": "xrchecklogin",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.CheckLoggedIn, ${3:controller}.${4:handler});"
+    ],
+    "description": "Route with CheckLoggedIn middleware"
+  },
+
+  "route restrict admin": {
+    "prefix": "xradmin",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.restrictTo('admin'), ${3:controller}.${4:handler});"
+    ],
+    "description": "Route with admin restriction"
+  },
+
+  "route restrict role": {
+    "prefix": "xrroleany",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.restrictTo('${3:role}'), ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with custom role restriction"
+  },
+
+  "route multi mw": {
+    "prefix": "xrmultimw",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.CheckLoggedIn, ${3:middleware}, ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with protect, CheckLoggedIn, and custom middleware"
+  },
+
+  "route protect restrict custom": {
+    "prefix": "xrprc",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.restrictTo('${3:role}'), ${4:middleware}, ${5:controller}.${6:handler});"
+    ],
+    "description": "Route with protect, restrictTo, custom middleware"
+  },
+
+  "route protect upload": {
+    "prefix": "xrpupload",
+    "body": [
+      "router.post('/${1:path}', authController.protect, ${2:controller}.uploadImagesArray, ${2:controller}.resizeImages, ${2:controller}.create${3:Resource});"
+    ],
+    "description": "Protected upload route"
+  },
+
+  "route protect validate": {
+    "prefix": "xrpval",
+    "body": [
+      "router.post('/${1:path}', authController.protect, ${2:validator}, ${3:controller}.${4:handler});"
+    ],
+    "description": "Protected route with validator"
+  },
+
+  "route protect param": {
+    "prefix": "xrpparam",
+    "body": [
+      "router.${1|get}('/${2:path}/:${3:id}', authController.protect, ${4:controller}.${5:handler});"
+    ],
+    "description": "Protected route with :id param"
+  },
+
+  "route protect async": {
+    "prefix": "xrpasync",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, async (req, res, next) => {",
+      "  try {",
+      "    ${3:// logic}",
+      "  } catch (err) {",
+      "    next(err);",
+      "  }",
+      "});"
+    ],
+    "description": "Protected route with async handler"
+  },
+
+  "route protect restrict param": {
+    "prefix": "xrprparam",
+    "body": [
+      "router.${1|get}('/${2:path}/:${3:id}', authController.protect, authController.restrictTo('${4:role}'), ${5:controller}.${6:handler});"
+    ],
+    "description": "Route with protect, restrictTo, and :id param"
+  },
+
+  "route protect restrict upload": {
+    "prefix": "xrprupload",
+    "body": [
+      "router.post('/${1:path}', authController.protect, authController.restrictTo('${2:role}'), ${3:controller}.uploadImagesArray, ${3:controller}.resizeImages, ${3:controller}.create${4:Resource});"
+    ],
+    "description": "Protected, restricted, upload route"
+  },
+
+  "route check restrict": {
+    "prefix": "xrcheckrestrict",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.CheckLoggedIn, authController.restrictTo('${3:role}'), ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with CheckLoggedIn and restrictTo"
+  },
+
+  "route check": {
+    "prefix": "xrcheck",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.CheckLoggedIn, ${3:controller}.${4:handler});"
+    ],
+    "description": "Route with CheckLoggedIn only"
+  },
+
+  "route protect mws array": {
+    "prefix": "xrpmws",
+    "body": [
+      "router.${1|get}('/${2:path}', [authController.protect, ${3:mw1}, ${4:mw2}], ${5:controller}.${6:handler});"
+    ],
+    "description": "Route with protect and other middlewares (array form)"
+  },
+
+  "route restrict multi roles": {
+    "prefix": "xrroles",
+    "body": [
+      "router.${1|get}('/${2:path}', authController.protect, authController.restrictTo(${3:'admin', 'manager'}), ${4:controller}.${5:handler});"
+    ],
+    "description": "Route restrict to multiple roles"
+  },
+
+  "route protect restrict validate": {
+    "prefix": "xrprv",
+    "body": [
+      "router.post('/${1:path}', authController.protect, authController.restrictTo('${2:role}'), ${3:validator}, ${4:controller}.${5:handler});"
+    ],
+    "description": "Route with protect, restrictTo, and validator"
+  },
+
+  "route pr param mws": {
+    "prefix": "xrprpmws",
+    "body": [
+      "router.${1|get}('/${2:path}/:${3:id}', authController.protect, authController.restrictTo('${4:role}'), ${5:mw1}, ${6:mw2}, ${7:controller}.${8:handler});"
+    ],
+    "description": "Route with protect, restrictTo, param, and multiple custom MWs"
+  },
+
+  "route pr custom": {
+    "prefix": "xrprcustom",
+    "body": [
+      "router.${1|post,get|}('/${2:path}/:${3:id}/${4:action}', authController.protect, authController.restrictTo('${5:role}'), ${6:controller}.${7:handler});"
+    ],
+    "description": "Route with protect, restrictTo, custom action"
+  },
+
+  "route pr upload custom": {
+    "prefix": "xrpruploadcustom",
+    "body": [
+      "router.post('/${1:path}/:${2:id}/${3:action}', authController.protect, authController.restrictTo('${4:role}'), ${5:controller}.uploadImagesArray, ${5:controller}.resizeImages, ${5:controller}.${6:handler});"
+    ],
+    "description": "Route with protect, restrict, upload, custom action"
+  },
+
+  "route p check restrict upload": {
+    "prefix": "xrpcheckrupload",
+    "body": [
+      "router.post('/${1:path}', authController.protect, authController.CheckLoggedIn, authController.restrictTo('${2:role}'), ${3:controller}.uploadImagesArray, ${3:controller}.resizeImages, ${3:controller}.${4:handler});"
+    ],
+    "description": "Route with protect, CheckLoggedIn, restrict, upload"
+  },
+
+  "mgimport": {
+    "prefix": "mgimport",
+    "body": [
+      "const mongoose = require('mongoose');"
+    ],
+    "description": "Import mongoose"
+  },
+  "mgschema": {
+    "prefix": "mgschema",
+    "body": [
+      "const ${1:modelName}Schema = new mongoose.Schema({",
+      "  ${2}",
+      "}, {",
+      "  timestamps: true,",
+      "  toJSON: { virtuals: true },",
+      "  toObject: { virtuals: true }",
+      "});"
+    ],
+    "description": "Schema with options"
+  },
+  "mgexport": {
+    "prefix": "mgexport",
+    "body": [
+      "const ${1:ModelName} = mongoose.model('${1:ModelName}', ${2:modelName}Schema);",
+      "module.exports = ${1:ModelName};"
+    ],
+    "description": "Export model"
+  },
+
+  "mgstr": {
+    "prefix": "mgstr",
+    "body": [
+      "${1:field}: { type: String${2} }, "
+    ],
+    "description": "String field"
+  },
+  "mgnum": {
+    "prefix": "mgnum",
+    "body": [
+      "${1:field}: { type: Number${2} }, "
+    ],
+    "description": "Number field"
+  },
+  "mgbool": {
+    "prefix": "mgbool",
+    "body": [
+      "${1:field}: { type: Boolean${2} }, "
+    ],
+    "description": "Boolean field"
+  },
+  "mgdate": {
+    "prefix": "mgdate",
+    "body": [
+      "${1:field}: { type: Date${2} }, "
+    ],
+    "description": "Date field"
+  },
+  "mgobjid": {
+    "prefix": "mgobjid",
+    "body": [
+      "${1:field}: { type: mongoose.Schema.Types.ObjectId, ref: '${2:Ref}' }, "
+    ],
+    "description": "ObjectId ref field"
+  },
+  "mgarrstr": {
+    "prefix": "mgarrstr",
+    "body": [
+      "${1:field}: [{ type: String }], "
+    ],
+    "description": "Array of strings"
+  },
+  "mgarrnum": {
+    "prefix": "mgarrnum",
+    "body": [
+      "${1:field}: [{ type: Number }], "
+    ],
+    "description": "Array of numbers"
+  },
+  "mgarrid": {
+    "prefix": "mgarrid",
+    "body": [
+      "${1:field}: [{ type: mongoose.Schema.Types.ObjectId, ref: '${2:Ref}' }], "
+    ],
+    "description": "Array of ObjectId refs"
+  },
+  "mgarrnest": {
+    "prefix": "mgarrnest",
+    "body": [
+      "${1:field}: [{",
+      "  ${2}",
+      "}],"
+    ],
+    "description": "Array of objects"
+  },
+  "mgnest": {
+    "prefix": "mgnest",
+    "body": [
+      "${1:field}: {",
+      "  ${2}",
+      "}, "
+    ],
+    "description": "Nested object"
+  },
+  "mgmixed": {
+    "prefix": "mgmixed",
+    "body": [
+      "${1:field}: { type: mongoose.Schema.Types.Mixed }, "
+    ],
+    "description": "Mixed type"
+  },
+
+  "mgreq": {
+    "prefix": "mgreq",
+    "body": [
+      "required: true"
+    ],
+    "description": "Required"
+  },
+  "mgdef": {
+    "prefix": "mgdef",
+    "body": [
+      "default: ${1:value}"
+    ],
+    "description": "Default"
+  },
+  "mguniq": {
+    "prefix": "mguniq",
+    "body": [
+      "unique: true"
+    ],
+    "description": "Unique"
+  },
+  "mgenum": {
+    "prefix": "mgenum",
+    "body": [
+      "enum: [${1:'A','B'}]"
+    ],
+    "description": "Enum"
+  },
+  "mgmin": {
+    "prefix": "mgmin",
+    "body": [
+      "min: ${1:0}"
+    ],
+    "description": "Min"
+  },
+  "mgmax": {
+    "prefix": "mgmax",
+    "body": [
+      "max: ${1:100}"
+    ],
+    "description": "Max"
+  },
+  "mgidx": {
+    "prefix": "mgidx",
+    "body": [
+      "index: true"
+    ],
+    "description": "Index"
+  },
+
+  "mgindex": {
+    "prefix": "mgindex",
+    "body": [
+      "${1:modelName}Schema.index({ ${2:field}: ${3:1} });"
+    ],
+    "description": "Add schema index"
+  },
+  "mgopts": {
+    "prefix": "mgopts",
+    "body": [
+      "{",
+      "  timestamps: true,",
+      "  toJSON: { virtuals: true },",
+      "  toObject: { virtuals: true }",
+      "}"
+    ],
+    "description": "Schema options"
+  },
+
+  "mgvirtualget": {
+    "prefix": "mgvirtual",
+    "body": [
+      "${1:schemaName}Schema.virtual('${2:virtualName}').get(function () {",
+      "  return ${3:expression};",
+      "});"
+    ],
+    "description": "Virtual property"
+  },
+  "mgvirtualpopulate": {
+    "prefix": "mgvirtualpop",
+    "body": [
+      "${1:schemaName}Schema.virtual('${2:virtualName}', {",
+      "  ref: '${3:RefModel}',",
+      "  foreignField: '${4:foreignField}',",
+      "  localField: '${5:_id}'",
+      "});"
+    ],
+    "description": "Virtual populate (Mongoose 2-way refs)"
+  },
+
+  "mgpresave": {
+    "prefix": "mgpresave",
+    "body": [
+      "${1:schemaName}Schema.pre('save', function(next) {",
+      "  ${2:this.updatedAt = Date.now();}",
+      "  next();",
+      "});"
+    ],
+    "description": "Pre-save middleware"
+  },
+  "mgprefind": {
+    "prefix": "mgprefind",
+    "body": [
+      "${1:schemaName}Schema.pre(/^find/, function(next) {",
+      "  this.populate({ path: '${2:field}' });",
+      "  next();",
+      "});"
+    ],
+    "description": "Pre-find auto-populate"
+  },
+  "mgprevalidate": {
+    "prefix": "mgpreval",
+    "body": [
+      "${1:schemaName}Schema.pre('validate', function(next) {",
+      "  ${2}",
+      "  next();",
+      "});"
+    ],
+    "description": "Pre-validate middleware"
+  },
+
+  "mgbcryptreq": {
+    "prefix": "mgbcryptreq",
+    "body": [
+      "const bcrypt = require('bcryptjs');"
+    ],
+    "description": "Require bcrypt"
+  },
+  "mgcryptoreq": {
+    "prefix": "mgcryptoreq",
+    "body": [
+      "const crypto = require('crypto');"
+    ],
+    "description": "Require crypto"
+  },
+  "mgpasswordhash": {
+    "prefix": "mgpasshash",
+    "body": [
+      "${1:schemaName}Schema.pre('save', async function(next) {",
+      "  if (!this.isModified('password')) return next();",
+      "  this.password = await bcrypt.hash(this.password, 12);",
+      "  next();",
+      "});"
+    ],
+    "description": "Pre-save hash password"
+  },
+  "mgpasswordcheck": {
+    "prefix": "mgpasscheck",
+    "body": [
+      "${1:schemaName}Schema.methods.checkPassword = async function(userPassword) {",
+      "  return await bcrypt.compare(userPassword, this.password);",
+      "};"
+    ],
+    "description": "Check password method"
+  },
+  "mgpasswordchangedafter": {
+    "prefix": "mgpasschanged",
+    "body": [
+      "${1:schemaName}Schema.methods.passwordChangedAfter = function(JWTTimestamp) {",
+      "  if (this.passwordChangeDate) {",
+      "    const timestamp = parseInt(this.passwordChangeDate.getTime() / 1000, 10);",
+      "    return JWTTimestamp < timestamp;",
+      "  }",
+      "  return false;",
+      "};"
+    ],
+    "description": "Check if password changed after JWT"
+  },
+  "mgresetpasswordtoken": {
+    "prefix": "mgresetpw",
+    "body": [
+      "${1:schemaName}Schema.methods.createResetToken = function() {",
+      "  const resetToken = crypto.randomBytes(40).toString('hex');",
+      "  this.passwordResetToken = crypto.createHash('sha256').update(resetToken).digest('hex');",
+      "  this.passwordResetTokenEx = Date.now() + 10 * 60 * 1000;",
+      "  return resetToken;",
+      "};"
+    ],
+    "description": "Create reset token method"
+  },
+
+  "mgmethod": {
+    "prefix": "mgmethod",
+    "body": [
+      "${1:schemaName}Schema.methods.${2:methodName} = function(${3:args}) {",
+      "  ${4:return this.${5:field};}",
+      "};"
+    ],
+    "description": "Instance method"
+  },
+  "mgstatic": {
+    "prefix": "mgstatic",
+    "body": [
+      "${1:schemaName}Schema.statics.${2:staticName} = function(${3:args}) {",
+      "  ${4:return this.find();}",
+      "};"
+    ],
+    "description": "Static method"
+  },
+
+  "mgfindid": {
+    "prefix": "mgfindid",
+    "body": [
+      "${1:Model}.findById(${2:id})"
+    ],
+    "description": "Find by ID"
+  },
+  "mgfindone": {
+    "prefix": "mgfindone",
+    "body": [
+      "${1:Model}.findOne({ ${2:field}: ${3:value} })"
+    ],
+    "description": "Find one"
+  },
+  "mgfind": {
+    "prefix": "mgfind",
+    "body": [
+      "${1:Model}.find({ ${2:field}: ${3:value} })"
+    ],
+    "description": "Find all"
+  },
+  "mgpop": {
+    "prefix": "mgpop",
+    "body": [
+      "${1:Model}.find().populate('${2:field}')"
+    ],
+    "description": "Find and populate"
+  },
+  "mgupdate": {
+    "prefix": "mgupdate",
+    "body": [
+      "${1:Model}.updateOne({ _id: ${2:id} }, { ${3} })"
+    ],
+    "description": "Update one"
+  },
+  "mgdelete": {
+    "prefix": "mgdelete",
+    "body": [
+      "${1:Model}.deleteOne({ _id: ${2:id} })"
+    ],
+    "description": "Delete one"
+  },
+  "mgagg": {
+    "prefix": "mgagg",
+    "body": [
+      "${1:Model}.aggregate([${2}])"
+    ],
+    "description": "Aggregate"
+  },
+  "mgcount": {
+    "prefix": "mgcount",
+    "body": [
+      "${1:Model}.countDocuments({ ${2:field}: ${3:value} })"
+    ],
+    "description": "Count documents"
+  },
+  "mgexists": {
+    "prefix": "mgexists",
+    "body": [
+      "${1:Model}.exists({ ${2:field}: ${3:value} })"
+    ],
+    "description": "Exists query"
+  },
+  "mgdistinct": {
+    "prefix": "mgdistinct",
+    "body": [
+      "${1:Model}.distinct('${2:field}')"
+    ],
+    "description": "Distinct values"
+  },
+
+  "mgplugin": {
+    "prefix": "mgplugin",
+    "body": [
+      "${1:schemaName}Schema.plugin(${2:plugin});"
+    ],
+    "description": "Attach plugin"
+  },
+  "mgtojson": {
+    "prefix": "mgtojson",
+    "body": [
+      "${1:schemaName}Schema.set('toJSON', {",
+      "  virtuals: true,",
+      "  transform: function(doc, ret) {",
+      "    delete ret.__v;",
+      "    return ret;",
+      "  }",
+      "});"
+    ],
+    "description": "Custom toJSON"
+  },
+
+  "mgemail": {
+    "prefix": "mgemail",
+    "body": [
+      "email: { type: String, required: true, unique: true, lowercase: true, trim: true }, "
+    ],
+    "description": "Email field"
+  },
+  "mgusername": {
+    "prefix": "mgusername",
+    "body": [
+      "username: { type: String, required: true, unique: true, trim: true }, "
+    ],
+    "description": "Username field"
+  },
+  "mgpassword": {
+    "prefix": "mgpassword",
+    "body": [
+      "password: { type: String, required: true, minlength: 8, select: false }, "
+    ],
+    "description": "Password field"
+  },
+  "mgrole": {
+    "prefix": "mgrole",
+    "body": [
+      "role: { type: String, enum: ['user', 'admin'], default: 'user' }, "
+    ],
+    "description": "Role field"
+  },
+  "mgavatar": {
+    "prefix": "mgavatar",
+    "body": [
+      "avatar: { type: String }, "
+    ],
+    "description": "Avatar field"
+  },
+  "mgcreated": {
+    "prefix": "mgcreated",
+    "body": [
+      "createdAt: { type: Date, default: Date.now },",
+      "updatedAt: { type: Date, default: Date.now },"
+    ],
+    "description": "Created/Updated timestamps"
+  },
+
+
+  "ctrl-import-model": {
+    "prefix": "ctrlimport",
+    "body": [
+      "const ${1:Model} = require('../models/${2:modelName}');"
+    ],
+    "description": "Import a model"
+  },
+  "ctrl-import-error": {
+    "prefix": "ctrlapperr",
+    "body": [
+      "const AppError = require('../utils/AppError');"
+    ],
+    "description": "Import AppError utility"
+  },
+  "ctrl-import-catchAsync": {
+    "prefix": "ctrlcatchasync",
+    "body": [
+      "const catchAsync = require('../utils/catchAsync');"
+    ],
+    "description": "Import catchAsync utility"
+  },
+  "ctrl-import-crypto": {
+    "prefix": "ctrlcrypto",
+    "body": [
+      "const crypto = require('crypto');"
+    ],
+    "description": "Import crypto"
+  },
+  "ctrl-import-jsonwebtoken": {
+    "prefix": "ctrljwt",
+    "body": [
+      "const jsonwebtoken = require('jsonwebtoken');"
+    ],
+    "description": "Import jsonwebtoken"
+  },
+
+  "ctrl-get-all": {
+    "prefix": "ctrlgetall",
+    "body": [
+      "exports.getAll${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:items} = await ${1:Model}.find();",
+      "  res.status(200).json({",
+      "    status: 'success',",
+      "    results: ${2:items}.length,",
+      "    data: ${2:items}",
+      "  });",
+      "});"
+    ],
+    "description": "Get all documents"
+  },
+  "ctrl-get-one": {
+    "prefix": "ctrlgetone",
+    "body": [
+      "exports.getOne${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.findById(req.params.id);",
+      "  if (!${2:item}) return next(new AppError(404, '${1:Model} not found'));",
+      "  res.status(200).json({",
+      "    status: 'success',",
+      "    data: ${2:item}",
+      "  });",
+      "});"
+    ],
+    "description": "Get one document by ID"
+  },
+  "ctrl-create": {
+    "prefix": "ctrlcreate",
+    "body": [
+      "exports.create${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.create(req.body);",
+      "  res.status(201).json({",
+      "    status: 'success',",
+      "    data: ${2:item}",
+      "  });",
+      "});"
+    ],
+    "description": "Create document"
+  },
+  "ctrl-update": {
+    "prefix": "ctrlupdate",
+    "body": [
+      "exports.update${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });",
+      "  if (!${2:item}) return next(new AppError(404, '${1:Model} not found'));",
+      "  res.status(200).json({",
+      "    status: 'success',",
+      "    data: ${2:item}",
+      "  });",
+      "});"
+    ],
+    "description": "Update document"
+  },
+  "ctrl-delete": {
+    "prefix": "ctrldelete",
+    "body": [
+      "exports.delete${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.findByIdAndDelete(req.params.id);",
+      "  if (!${2:item}) return next(new AppError(404, '${1:Model} not found'));",
+      "  res.status(204).json({ status: 'success', data: null });",
+      "});"
+    ],
+    "description": "Delete document"
+  },
+
+  "ctrl-find-filter": {
+    "prefix": "ctrlfindfilter",
+    "body": [
+      "exports.get${1:Model}ByFilter = catchAsync(async (req, res, next) => {",
+      "  const filter = req.query;",
+      "  const ${2:items} = await ${1:Model}.find(filter);",
+      "  res.status(200).json({ status: 'success', data: ${2:items} });",
+      "});"
+    ],
+    "description": "Find documents by filter"
+  },
+  "ctrl-populate": {
+    "prefix": "ctrlpop",
+    "body": [
+      "exports.getPopulated${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.findById(req.params.id).populate('${3:field}');",
+      "  if (!${2:item}) return next(new AppError(404, '${1:Model} not found'));",
+      "  res.status(200).json({ status: 'success', data: ${2:item} });",
+      "});"
+    ],
+    "description": "Get by id and populate"
+  },
+  "ctrl-aggregate": {
+    "prefix": "ctrlagg",
+    "body": [
+      "exports.aggregate${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const stats = await ${1:Model}.aggregate([${2}]);",
+      "  res.status(200).json({ status: 'success', data: stats });",
+      "});"
+    ],
+    "description": "Aggregate controller"
+  },
+  "ctrl-soft-delete": {
+    "prefix": "ctrlsoftdel",
+    "body": [
+      "exports.softDelete${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const ${2:item} = await ${1:Model}.findByIdAndUpdate(req.params.id, { deleted: true }, { new: true });",
+      "  if (!${2:item}) return next(new AppError(404, '${1:Model} not found'));",
+      "  res.status(200).json({ status: 'success', data: ${2:item} });",
+      "});"
+    ],
+    "description": "Soft delete controller"
+  },
+
+  "ctrl-pagination": {
+    "prefix": "ctrlpaginate",
+    "body": [
+      "exports.get${1:Model}Paginated = catchAsync(async (req, res, next) => {",
+      "  const page = parseInt(req.query.page, 10) || 1;",
+      "  const limit = parseInt(req.query.limit, 10) || 10;",
+      "  const skip = (page - 1) * limit;",
+      "  const ${2:items} = await ${1:Model}.find().skip(skip).limit(limit);",
+      "  res.status(200).json({ status: 'success', results: ${2:items}.length, data: ${2:items} });",
+      "});"
+    ],
+    "description": "Pagination controller"
+  },
+  "ctrl-search": {
+    "prefix": "ctrlsearch",
+    "body": [
+      "exports.search${1:Model} = catchAsync(async (req, res, next) => {",
+      "  const { q } = req.query;",
+      "  const ${2:items} = await ${1:Model}.find({ $text: { $search: q } });",
+      "  res.status(200).json({ status: 'success', data: ${2:items} });",
+      "});"
+    ],
+    "description": "Text search controller"
+  },
+
+  "ctrl-error-cast": {
+    "prefix": "ctrlerrcast",
+    "body": [
+      "const handleCastErrorDB = (err) => {",
+      "  const message = `Invalid ${err.path}: ${err.value}.`;",
+      "  return new AppError(400, message);",
+      "};"
+    ],
+    "description": "Handle CastError"
+  },
+  "ctrl-error-duplicate": {
+    "prefix": "ctrlerrdup",
+    "body": [
+      "const handleDuplicateFieldsDB = (err) => {",
+      "  const value = err.keyValue ? JSON.stringify(err.keyValue) : '';",
+      "  const message = `Duplicate field value: ${value}. Please use another value!`;",
+      "  return new AppError(400, message);",
+      "};"
+    ],
+    "description": "Handle duplicate error"
+  },
+  "ctrl-error-validation": {
+    "prefix": "ctrlerrval",
+    "body": [
+      "const handleValidationErrorDB = (err) => {",
+      "  const errors = Object.values(err.errors).map(el => el.message);",
+      "  const message = `Invalid input data. ${errors.join('. ')}`;",
+      "  return new AppError(400, message);",
+      "};"
+    ],
+    "description": "Handle validation error"
+  },
+
+  "ctrl-createtoken": {
+    "prefix": "ctrlcreatetoken",
+    "body": [
+      "const createToken = userId => {",
+      "  try {",
+      "    return jsonwebtoken.sign({ id: userId }, process.env.JWT_SEC, {",
+      "      expiresIn: process.env.JWT_EX,",
+      "    });",
+      "  } catch (error) {",
+      "    throw new AppError(500, 'Error generating token');",
+      "  }",
+      "};"
+    ],
+    "description": "Create JWT token"
+  },
+  "ctrl-sendtoken": {
+    "prefix": "ctrlsendtoken",
+    "body": [
+      "const sendToken = (user, statusCode, res, message) => {",
+      "  const token = createToken(user._id);",
+      "  user.password = undefined;",
+      "  res.cookie('JWT', token, {",
+      "    httpOnly: true,",
+      "    secure: process.env.ENVIRONMENT === 'PRODUCTION',",
+      "  });",
+      "  const responsePayload = {",
+      "    status: 'success',",
+      "    token,",
+      "    user: { id: user._id, name: user.name, email: user.email, role: user.role },",
+      "  };",
+      "  if (message) responsePayload.message = message;",
+      "  res.status(statusCode).json(responsePayload);",
+      "};"
+    ],
+    "description": "Send JWT token"
+  },
+
+  "ctrl-signup": {
+    "prefix": "ctrlsignup",
+    "body": [
+      "exports.signup = catchAsync(async (req, res, next) => {",
+      "  const { firstName, lastName, email, password, phone, termsAccepted } = req.body;",
+      "  if (!firstName || !lastName || !email || !password || !phone || termsAccepted === undefined) {",
+      "    return next(new AppError(400, 'First name, last name, email, password, phone, and terms acceptance are required.'));",
+      "  }",
+      "  const existingUser = await User.findOne({ email });",
+      "  if (existingUser) return next(new AppError(400, 'Email already in use.'));",
+      "  const newUser = await User.create({ firstName, lastName, email, password, phone, termsAccepted });",
+      "  sendToken(newUser, 201, res, 'User signed up successfully.');",
+      "});"
+    ],
+    "description": "Signup controller"
+  },
+  "ctrl-login": {
+    "prefix": "ctrllogin",
+    "body": [
+      "exports.login = catchAsync(async (req, res, next) => {",
+      "  const { email, password } = req.body;",
+      "  if (!email || !password) return next(new AppError(400, 'Please provide email and password'));",
+      "  const user = await User.findOne({ email }).select('+password');",
+      "  if (!user || !(await user.checkPassword(password))) return next(new AppError(400, 'Email or password is invalid'));",
+      "  sendToken(user, 200, res);",
+      "});"
+    ],
+    "description": "Login controller"
+  },
+  "ctrl-logout": {
+    "prefix": "ctrllogout",
+    "body": [
+      "exports.logout = catchAsync(async (req, res, next) => {",
+      "  res.cookie('JWT', 'loggedout', { httpOnly: true, expires: new Date(Date.now() - 1000) });",
+      "  res.status(200).json({ status: 'success' });",
+      "});"
+    ],
+    "description": "Logout controller"
+  },
+  "ctrl-protect": {
+    "prefix": "ctrlprotect",
+    "body": [
+      "exports.protect = catchAsync(async (req, res, next) => {",
+      "  let token;",
+      "  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {",
+      "    token = req.headers.authorization.split(' ')[1];",
+      "  } else if (req.cookies.JWT) {",
+      "    token = req.cookies.JWT;",
+      "  }",
+      "  if (!token) return next(new AppError(401, 'You are not logged in. Please log in to get access.'));",
+      "  const decoded = await promisify(jsonwebtoken.verify)(token, process.env.JWT_SEC);",
+      "  const getUser = await User.findById(decoded.id);",
+      "  if (!getUser) return next(new AppError(401, 'User no longer exists.'));",
+      "  if (await getUser.passwordChangedAfter(decoded.iat)) return next(new AppError(401, 'Password has changed. Please log in again.'));",
+      "  req.user = getUser;",
+      "  next();",
+      "});"
+    ],
+    "description": "Protect (JWT Auth) controller"
+  },
+  "ctrl-isloggedin": {
+    "prefix": "ctrlisloggedin",
+    "body": [
+      "exports.isLoggedin = catchAsync(async (req, res, next) => {",
+      "  if (req.cookies.JWT) {",
+      "    try {",
+      "      const decoded = await promisify(jsonwebtoken.verify)(req.cookies.JWT, process.env.JWT_SEC);",
+      "      const getUser = await User.findById(decoded.id);",
+      "      if (!getUser) return next();",
+      "      if (await getUser.passwordChangedAfter(decoded.iat)) return next();",
+      "      res.locals.user = getUser;",
+      "    } catch (error) {",
+      "      return next();",
+      "    }",
+      "  }",
+      "  next();",
+      "});"
+    ],
+    "description": "Check if user is logged in (for views)"
+  },
+  "ctrl-checkloggedin": {
+    "prefix": "ctrlchecklogin",
+    "body": [
+      "exports.CheckLoggedIn = catchAsync(async (req, res, next) => {",
+      "  let token;",
+      "  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {",
+      "    token = req.headers.authorization.split(' ')[1];",
+      "  } else if (req.cookies.JWT) {",
+      "    token = req.cookies.JWT;",
+      "  }",
+      "  if (!token) return next(new AppError(401, 'You are not logedin, login to get access'));",
+      "  let decode = await promisify(jsonwebtoken.verify)(token, process.env.JWT_SEC);",
+      "  let getUser = await User.findById(decode.id);",
+      "  if (!getUser) return next(new AppError(401, 'user is deleted'));",
+      "  if (await getUser.passwordChangedAfter(decode.iat)) return next(new AppError(401, 'password is changed, login again'));",
+      "  res.json({ getUser, status: true });",
+      "});"
+    ],
+    "description": "CheckLoggedIn controller"
+  },
+  "ctrl-restrictto": {
+    "prefix": "ctrlrestrict",
+    "body": [
+      "exports.restrictTo = (...roles) => {",
+      "  return (req, res, next) => {",
+      "    if (!roles.includes(req.user.role)) {",
+      "      return next(new AppError(403, 'You do not have permission to perform this action.'));",
+      "    }",
+      "    next();",
+      "  };",
+      "};"
+    ],
+    "description": "RestrictTo roles controller"
+  },
+  "ctrl-forgetpassword": {
+    "prefix": "ctrlforgetpw",
+    "body": [
+      "exports.forgetPassword = catchAsync(async (req, res, next) => {",
+      "  const { email } = req.body;",
+      "  if (!email) return next(new AppError(400, 'Please provide an email address.'));",
+      "  const findUser = await User.findOne({ email });",
+      "  if (!findUser) return next(new AppError(404, 'User not found.'));",
+      "  const resetToken = findUser.createResetToken();",
+      "  await findUser.save({ validateBeforeSave: false });",
+      "  res.status(200).json({",
+      "    status: 'success',",
+      "    resetToken,",
+      "    message: 'Reset token generated successfully. Check your email for further instructions.',",
+      "    url: `http://localhost:3000/api/v1/user/resetpassword/${resetToken}`",
+      "  });",
+      "});"
+    ],
+    "description": "Forget password controller"
+  },
+  "ctrl-resetpassword": {
+    "prefix": "ctrlresetpw",
+    "body": [
+      "exports.resetPassword = catchAsync(async (req, res, next) => {",
+      "  const { password } = req.body;",
+      "  if (!password) return next(new AppError(400, 'Please provide a new password.'));",
+      "  const resetToken = crypto.createHash('sha256').update(req.params.resetToken).digest('hex');",
+      "  const findUser = await User.findOne({",
+      "    passwordResetToken: resetToken,",
+      "    passwordResetTokenEx: { $gt: Date.now() },",
+      "  });",
+      "  if (!findUser) return next(new AppError(400, 'Token is invalid or has expired. Please request a new password reset.'));",
+      "  findUser.password = password;",
+      "  findUser.passwordResetToken = undefined;",
+      "  findUser.passwordResetTokenEx = undefined;",
+      "  await findUser.save();",
+      "  res.status(200).json({ status: 'success', message: 'Password has been reset successfully.' });",
+      "});"
+    ],
+    "description": "Reset password controller"
+  },
+  "ctrl-updateuserpw": {
+    "prefix": "ctrlupdatepw",
+    "body": [
+      "exports.updateUserPassword = catchAsync(async (req, res, next) => {",
+      "  const { password, newPassword, comPassword } = req.body;",
+      "  if (!password || !newPassword || !comPassword) {",
+      "    return next(new AppError(400, 'Please provide the old password, new password, and confirm password.'));",
+      "  }",
+      "  if (newPassword !== comPassword) {",
+      "    return next(new AppError(400, 'New password and confirmation password do not match.'));",
+      "  }",
+      "  const getUser = await User.findById(req.user._id).select('+password');",
+      "  if (!(await getUser.checkPassword(password, getUser.password))) {",
+      "    return next(new AppError(401, 'Your current password is incorrect.'));",
+      "  }",
+      "  getUser.password = newPassword;",
+      "  await getUser.save();",
+      "  sendToken(getUser, 200, res, 'Password updated successfully.');",
+      "});"
+    ],
+    "description": "Update user password with old/new/confirm"
+  },
+
+
+  "ctrl-trycatch": {
+    "prefix": "ctrltrycatch",
+    "body": [
+      "try {",
+      "  ${1:// logic}",
+      "} catch (err) {",
+      "  next(err);",
+      "}"
+    ],
+    "description": "Try-catch block for controller"
+  },
+  "ctrl-sendres": {
+    "prefix": "ctrlsendres",
+    "body": [
+      "res.status(${1:200}).json({",
+      "  status: '${2:success}',",
+      "  message: '${3:Done!}',",
+      "  data: ${4:data}",
+      "});"
+    ],
+    "description": "Send response with message and data"
+  },
+  "ctrl-checkbody": {
+    "prefix": "ctrlcheckbody",
+    "body": [
+      "if (!${1:req.body.field}) {",
+      "  return next(new AppError(400, '${2:Field is required}'));",
+      "}"
+    ],
+    "description": "Check body field and throw error"
+  },
+  "ctrl-checkexists": {
+    "prefix": "ctrlcheckexists",
+    "body": [
+      "const ${1:item} = await ${2:Model}.findById(${3:req.params.id});",
+      "if (!${1:item}) return next(new AppError(404, '${2:Model} not found'));"
+    ],
+    "description": "Check if document exists"
+  },
+  "ctrl-populate-many": {
+    "prefix": "ctrlpopmany",
+    "body": [
+      "const result = await ${1:Model}.find().populate('${2:field1}').populate('${3:field2}');"
+    ],
+    "description": "Populate multiple fields"
+  },
+  "ctrl-populate-nested": {
+    "prefix": "ctrlpopnested",
+    "body": [
+      "const result = await ${1:Model}.find().populate({",
+      "  path: '${2:mainField}',",
+      "  populate: { path: '${3:nestedField}' }",
+      "});"
+    ],
+    "description": "Nested populate"
+  },
+  "ctrl-update-fields": {
+    "prefix": "ctrlupdatefields",
+    "body": [
+      "Object.keys(req.body).forEach(key => {",
+      "  doc[key] = req.body[key];",
+      "});",
+      "await doc.save();"
+    ],
+    "description": "Update only fields in req.body"
+  },
+  "ctrl-bulk-insert": {
+    "prefix": "ctrlbulkinsert",
+    "body": [
+      "const docs = await ${1:Model}.insertMany(req.body.${2:array});",
+      "res.status(201).json({ status: 'success', data: docs });"
+    ],
+    "description": "Bulk insert controller"
+  },
+  "ctrl-soft-restore": {
+    "prefix": "ctrlsoftrestore",
+    "body": [
+      "const doc = await ${1:Model}.findByIdAndUpdate(req.params.id, { deleted: false }, { new: true });",
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Restore soft-deleted document"
+  },
+  "ctrl-delete-many": {
+    "prefix": "ctrldelmany",
+    "body": [
+      "await ${1:Model}.deleteMany({ _id: { $in: req.body.ids } });",
+      "res.status(204).json({ status: 'success' });"
+    ],
+    "description": "Delete many documents"
+  },
+  "ctrl-get-by-user": {
+    "prefix": "ctrlbyuser",
+    "body": [
+      "const docs = await ${1:Model}.find({ user: req.user._id });",
+      "res.status(200).json({ status: 'success', data: docs });"
+    ],
+    "description": "Get documents by user"
+  },
+  "ctrl-search-regex": {
+    "prefix": "ctrlsearchregex",
+    "body": [
+      "const docs = await ${1:Model}.find({ ${2:field}: { $regex: req.query.q, $options: 'i' } });",
+      "res.status(200).json({ status: 'success', data: docs });"
+    ],
+    "description": "Search with regex"
+  },
+  "ctrl-get-count": {
+    "prefix": "ctrlcount",
+    "body": [
+      "const count = await ${1:Model}.countDocuments();",
+      "res.status(200).json({ status: 'success', count });"
+    ],
+    "description": "Get count of documents"
+  },
+  "ctrl-file-upload": {
+    "prefix": "ctrlupload",
+    "body": [
+      "exports.uploadFile = catchAsync(async (req, res, next) => {",
+      "  if (!req.file) return next(new AppError(400, 'No file uploaded'));",
+      "  res.status(200).json({ status: 'success', file: req.file });",
+      "});"
+    ],
+    "description": "Handle file upload"
+  },
+  "ctrl-batch-update": {
+    "prefix": "ctrlbatchupdate",
+    "body": [
+      "await Promise.all(req.body.items.map(async (item) => {",
+      "  await ${1:Model}.findByIdAndUpdate(item.id, item.data);",
+      "}));",
+      "res.status(200).json({ status: 'success' });"
+    ],
+    "description": "Batch update documents"
+  },
+  "ctrl-export-csv": {
+    "prefix": "ctrlexportcsv",
+    "body": [
+      "// Use a CSV library like fast-csv or json2csv",
+      "const { Parser } = require('json2csv');",
+      "const docs = await ${1:Model}.find();",
+      "const parser = new Parser();",
+      "const csv = parser.parse(docs);",
+      "res.header('Content-Type', 'text/csv');",
+      "res.attachment('${2:filename}.csv').send(csv);"
+    ],
+    "description": "Export data as CSV"
+  },
+  "ctrl-add-to-array": {
+    "prefix": "ctrladdtoarray",
+    "body": [
+      "const doc = await ${1:Model}.findById(req.params.id);",
+      "doc.${2:arrayField}.push(req.body);",
+      "await doc.save();",
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Add item to array field"
+  },
+  "ctrl-remove-from-array": {
+    "prefix": "ctrlremovefromarr",
+    "body": [
+      "const doc = await ${1:Model}.findById(req.params.id);",
+      "doc.${2:arrayField}.pull({ _id: req.body._id });",
+      "await doc.save();",
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Remove item from array field"
+  },
+  "ctrl-increment-field": {
+    "prefix": "ctrlincrfield",
+    "body": [
+      "const doc = await ${1:Model}.findByIdAndUpdate(req.params.id, { $inc: { ${2:field}: 1 } }, { new: true });",
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Increment a numeric field"
+  },
+  "ctrl-bulk-write": {
+    "prefix": "ctrlbulkwrite",
+    "body": [
+      "await ${1:Model}.bulkWrite(req.body.operations);",
+      "res.status(200).json({ status: 'success' });"
+    ],
+    "description": "Bulk write operations"
+  },
+  "ctrl-replace": {
+    "prefix": "ctrlreplace",
+    "body": [
+      "const doc = await ${1:Model}.findOneAndReplace({ _id: req.params.id }, req.body, { new: true });",
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Replace a document"
+  },
+  "ctrl-custom-query": {
+    "prefix": "ctrlcustomquery",
+    "body": [
+      "const { ${2:field} } = req.query;",
+      "const docs = await ${1:Model}.find({ ${2:field} });",
+      "res.status(200).json({ status: 'success', data: docs });"
+    ],
+    "description": "Custom query controller"
+  },
+  "ctrl-pagination-meta": {
+    "prefix": "ctrlpaginationmeta",
+    "body": [
+      "const page = +req.query.page || 1;",
+      "const limit = +req.query.limit || 10;",
+      "const skip = (page - 1) * limit;",
+      "const count = await ${1:Model}.countDocuments();",
+      "const docs = await ${1:Model}.find().skip(skip).limit(limit);",
+      "res.status(200).json({",
+      "  status: 'success',",
+      "  page,",
+      "  pages: Math.ceil(count / limit),",
+      "  count,",
+      "  data: docs",
+      "});"
+    ],
+    "description": "Pagination metadata in response"
+  },
+
+
+  "ctrl-status-200": {
+    "prefix": "ctrl200",
+    "body": [
+      "res.status(200).json({ status: 'success' });"
+    ],
+    "description": "200 success response"
+  },
+  "ctrl-status-201": {
+    "prefix": "ctrl201",
+    "body": [
+      "res.status(201).json({ status: 'success', data: ${1:data} });"
+    ],
+    "description": "201 created response"
+  },
+  "ctrl-status-204": {
+    "prefix": "ctrl204",
+    "body": [
+      "res.status(204).json({ status: 'success', data: null });"
+    ],
+    "description": "204 deleted/no content"
+  },
+  "ctrl-next-404": {
+    "prefix": "ctrlnext404",
+    "body": [
+      "return next(new AppError(404, '${1:Resource} not found'));"
+    ],
+    "description": "next 404 error"
+  },
+  "ctrl-next-400": {
+    "prefix": "ctrlnext400",
+    "body": [
+      "return next(new AppError(400, '${1:Bad request}'));"
+    ],
+    "description": "next 400 error"
+  },
+  "ctrl-next-401": {
+    "prefix": "ctrlnext401",
+    "body": [
+      "return next(new AppError(401, '${1:Unauthorized}'));"
+    ],
+    "description": "next 401 error"
+  },
+  "ctrl-next-403": {
+    "prefix": "ctrlnext403",
+    "body": [
+      "return next(new AppError(403, '${1:Forbidden}'));"
+    ],
+    "description": "next 403 error"
+  },
+
+  "ctrl-async": {
+    "prefix": "ctrlasync",
+    "body": [
+      "exports.${1:handler} = catchAsync(async (req, res, next) => {",
+      "  ${2}",
+      "});"
+    ],
+    "description": "Async controller skeleton"
+  },
+
+  "ctrl-findid": {
+    "prefix": "ctrlfindid",
+    "body": [
+      "const doc = await ${1:Model}.findById(req.params.id);"
+    ],
+    "description": "Find by id"
+  },
+  "ctrl-findone": {
+    "prefix": "ctrlfindone",
+    "body": [
+      "const doc = await ${1:Model}.findOne({ ${2:field}: ${3:value} });"
+    ],
+    "description": "Find one"
+  },
+  "ctrl-find": {
+    "prefix": "ctrlfind",
+    "body": [
+      "const docs = await ${1:Model}.find(${2:filter});"
+    ],
+    "description": "Find many"
+  },
+  "ctrl-create": {
+    "prefix": "ctrlcreateone",
+    "body": [
+      "const doc = await ${1:Model}.create(req.body);"
+    ],
+    "description": "Create one"
+  },
+  "ctrl-updateid": {
+    "prefix": "ctrlupdateid",
+    "body": [
+      "const doc = await ${1:Model}.findByIdAndUpdate(req.params.id, req.body, {",
+      "  new: true,",
+      "  runValidators: true",
+      "});"
+    ],
+    "description": "Update by id"
+  },
+  "ctrl-deleteid": {
+    "prefix": "ctrldeleteid",
+    "body": [
+      "const doc = await ${1:Model}.findByIdAndDelete(req.params.id);"
+    ],
+    "description": "Delete by id"
+  },
+
+  "ctrl-check-doc": {
+    "prefix": "ctrlcheckdoc",
+    "body": [
+      "if (!doc) return next(new AppError(404, '${1:Resource} not found'));"
+    ],
+    "description": "404 if doc not found"
+  },
+  "ctrl-check-body": {
+    "prefix": "ctrlcheckbody",
+    "body": [
+      "if (!req.body.${1:field}) return next(new AppError(400, '${1:field} is required'));"
+    ],
+    "description": "Check body required"
+  },
+  "ctrl-check-query": {
+    "prefix": "ctrlcheckquery",
+    "body": [
+      "if (!req.query.${1:field}) return next(new AppError(400, '${1:field} query missing'));"
+    ],
+    "description": "Check query required"
+  },
+  "ctrl-set-user": {
+    "prefix": "ctrlsetuser",
+    "body": [
+      "req.body.user = req.user._id;"
+    ],
+    "description": "Set req.body.user to user._id"
+  },
+  "ctrl-set-param-id": {
+    "prefix": "ctrlsetparamid",
+    "body": [
+      "req.body.${1:field} = req.params.id;"
+    ],
+    "description": "Set body field from param"
+  },
+  "ctrl-res-data": {
+    "prefix": "ctrlresdata",
+    "body": [
+      "res.status(200).json({ status: 'success', data: doc });"
+    ],
+    "description": "Send data response"
+  },
+
+  "ctrl-populate-short": {
+    "prefix": "ctrlpopshort",
+    "body": [
+      "const doc = await ${1:Model}.findById(req.params.id).populate('${2:field}');"
+    ],
+    "description": "Find by id and populate"
+  },
+
+  "ctrl-try": {
+    "prefix": "ctrltry",
+    "body": [
+      "try {",
+      "  ${1}",
+      "} catch (err) {",
+      "  next(err);",
+      "}"
+    ],
+    "description": "Try/catch in controller"
+  },
+
+  "ctrl-jwt-sign": {
+    "prefix": "ctrljwtsign",
+    "body": [
+      "const token = jsonwebtoken.sign({ id: user._id }, process.env.JWT_SEC, { expiresIn: process.env.JWT_EX });"
+    ],
+    "description": "Sign JWT"
+  },
+  "ctrl-jwt-verify": {
+    "prefix": "ctrljwtverify",
+    "body": [
+      "const decoded = await promisify(jsonwebtoken.verify)(token, process.env.JWT_SEC);"
+    ],
+    "description": "Verify JWT"
+  },
+  "ctrl-bcrypt-hash": {
+    "prefix": "ctrlbcrypthash",
+    "body": [
+      "const hash = await bcrypt.hash(${1:password}, 12);"
+    ],
+    "description": "Bcrypt hash 12 salt"
+  },
+  "ctrl-bcrypt-compare": {
+    "prefix": "ctrlbcryptcompare",
+    "body": [
+      "const match = await bcrypt.compare(${1:password}, ${2:doc}.password);"
+    ],
+    "description": "Bcrypt compare"
+  },
+
+  "ctrl-map-errors": {
+    "prefix": "ctrlmaperrors",
+    "body": [
+      "const errors = Object.values(err.errors).map(e => e.message);"
+    ],
+    "description": "Map validation errors"
+  },
+  "ctrl-for-loop": {
+    "prefix": "ctrlfor",
+    "body": [
+      "for (let i = 0; i < ${1:arr}.length; i++) {",
+      "  ${2}",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "ctrl-for-each": {
+    "prefix": "ctrlforeach",
+    "body": [
+      "${1:arr}.forEach(${2:item} => {",
+      "  ${3}",
+      "});"
+    ],
+    "description": "forEach loop"
+  },
+  "ctrl-map": {
+    "prefix": "ctrlmap",
+    "body": [
+      "const ${2:result} = ${1:arr}.map(${3:item} => ${4});"
+    ],
+    "description": "Map array"
+  },
+
+  "ctrl-export-handler": {
+    "prefix": "ctrlexport",
+    "body": [
+      "exports.${1:handler} = (req, res, next) => {",
+      "  ${2}",
+      "};"
+    ],
+    "description": "Export handler"
+  },
+
+  "ctrl-sort": {
+    "prefix": "ctrlsort",
+    "body": [
+      "const docs = await ${1:Model}.find().sort('${2:field}');"
+    ],
+    "description": "Sort results"
+  },
+  "ctrl-limit": {
+    "prefix": "ctrllimit",
+    "body": [
+      "const docs = await ${1:Model}.find().limit(${2:5});"
+    ],
+    "description": "Limit results"
+  },
+  "ctrl-skip": {
+    "prefix": "ctrlskip",
+    "body": [
+      "const docs = await ${1:Model}.find().skip(${2:5});"
+    ],
+    "description": "Skip results"
+  },
+  "ctrl-select": {
+    "prefix": "ctrlselect",
+    "body": [
+      "const docs = await ${1:Model}.find().select('${2:fields}');"
+    ],
+    "description": "Select fields"
+  },
+
+  "ctrl-count": {
+    "prefix": "ctrlcountdocs",
+    "body": [
+      "const count = await ${1:Model}.countDocuments();"
+    ],
+    "description": "Count documents"
+  },
+  "ctrl-exists": {
+    "prefix": "ctrlexists",
+    "body": [
+      "const exists = await ${1:Model}.exists({ ${2:field}: ${3:value} });"
+    ],
+    "description": "Exists query"
+  },
+
+  "ctrl-console-log": {
+    "prefix": "ctrllog",
+    "body": [
+      "console.log(${1:msg});"
+    ],
+    "description": "Console log"
+  },
+  "ctrl-return": {
+    "prefix": "ctrlreturn",
+    "body": [
+      "return res.status(${1:200}).json(${2:response});"
+    ],
+    "description": "Return JSON response"
+  },
+  "ctrl-throw-error": {
+    "prefix": "ctrlthrowerr",
+    "body": [
+      "throw new AppError(${1:400}, '${2:Error message}');"
+    ],
+    "description": "Throw error"
+  }
+
+}

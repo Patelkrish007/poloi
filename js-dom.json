@@ -1,0 +1,606 @@
+{
+	"add event listener": {
+		"prefix": "evad",
+		"body": [
+			"${1:el}.addEventListener('${2:event}', function(${3:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Add event listener"
+	},
+	"add event listener (arrow)": {
+		"prefix": "evada",
+		"body": [
+			"${1:el}.addEventListener('${2:event}', (${3:e}) => {",
+			"  $0",
+			"});"
+		],
+		"description": "Add event listener (arrow)"
+	},
+	"add event once": {
+		"prefix": "evon",
+		"body": [
+			"${1:el}.addEventListener('${2:event}', ${3:handler}, { once: true });"
+		],
+		"description": "Add event listener (once)"
+	},
+	"remove event listener": {
+		"prefix": "evrm",
+		"body": [
+			"${1:el}.removeEventListener('${2:event}', ${3:handler});"
+		],
+		"description": "Remove event listener"
+	},
+	"add multiple event listeners": {
+		"prefix": "evads",
+		"body": [
+			"['${1:click}', '${2:mouseover}'].forEach(evt =>",
+			"  ${3:el}.addEventListener(evt, ${4:handler})",
+			");"
+		],
+		"description": "Add multiple event listeners"
+	},
+
+	"stop propagation": {
+		"prefix": "evs",
+		"body": [
+			"${1:e}.stopPropagation();"
+		],
+		"description": "Stop event propagation"
+	},
+	"prevent default": {
+		"prefix": "evp",
+		"body": [
+			"${1:e}.preventDefault();"
+		],
+		"description": "Prevent default event"
+	},
+	"event delegation": {
+		"prefix": "evd",
+		"body": [
+			"${1:parent}.addEventListener('${2:event}', function(${3:e}) {",
+			"  if(${3:e}.target.matches('${4:selector}')) {",
+			"    $0",
+			"  }",
+			"});"
+		],
+		"description": "Event delegation via parent"
+	},
+	"click event": {
+		"prefix": "evcl",
+		"body": [
+			"${1:el}.addEventListener('click', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse click event"
+	},
+	"double click event": {
+		"prefix": "evdb",
+		"body": [
+			"${1:el}.addEventListener('dblclick', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse double click event"
+	},
+	"mouseover event": {
+		"prefix": "evmo",
+		"body": [
+			"${1:el}.addEventListener('mouseover', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse over event"
+	},
+	"mouseout event": {
+		"prefix": "evmt",
+		"body": [
+			"${1:el}.addEventListener('mouseout', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse out event"
+	},
+	"mousemove event": {
+		"prefix": "evmv",
+		"body": [
+			"${1:el}.addEventListener('mousemove', function(${2:e}) {",
+			"  const { clientX, clientY } = ${2:e};",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse move event"
+	},
+	"mousedown event": {
+		"prefix": "evmd",
+		"body": [
+			"${1:el}.addEventListener('mousedown', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse down event"
+	},
+	"mouseup event": {
+		"prefix": "evmu",
+		"body": [
+			"${1:el}.addEventListener('mouseup', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Mouse up event"
+	},
+	"keydown event": {
+		"prefix": "evkd",
+		"body": [
+			"window.addEventListener('keydown', function(${1:e}) {",
+			"  if(${1:e}.key === '${2:Enter}') {",
+			"    $0",
+			"  }",
+			"});"
+		],
+		"description": "Key down event"
+	},
+	"keyup event": {
+		"prefix": "evku",
+		"body": [
+			"window.addEventListener('keyup', function(${1:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Key up event"
+	},
+	"keypress event": {
+		"prefix": "evkp",
+		"body": [
+			"window.addEventListener('keypress', function(${1:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Key press event"
+	},
+	"input event": {
+		"prefix": "evin",
+		"body": [
+			"${1:el}.addEventListener('input', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Input event"
+	},
+	"change event": {
+		"prefix": "evch",
+		"body": [
+			"${1:el}.addEventListener('change', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Change event"
+	},
+	"submit event": {
+		"prefix": "evsb",
+		"body": [
+			"${1:form}.addEventListener('submit', function(${2:e}) {",
+			"  ${2:e}.preventDefault();",
+			"  $0",
+			"});"
+		],
+		"description": "Form submit event"
+	},
+	"focus event": {
+		"prefix": "evfo",
+		"body": [
+			"${1:el}.addEventListener('focus', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Focus event"
+	},
+	"blur event": {
+		"prefix": "evbl",
+		"body": [
+			"${1:el}.addEventListener('blur', function(${2:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Blur event"
+	},
+	"resize event": {
+		"prefix": "evrs",
+		"body": [
+			"window.addEventListener('resize', function(${1:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Window resize event"
+	},
+	"scroll event": {
+		"prefix": "evsc",
+		"body": [
+			"window.addEventListener('scroll', function(${1:e}) {",
+			"  $0",
+			"});"
+		],
+		"description": "Window scroll event"
+	},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	"Get Element By Id": {
+		"prefix": "gebi",
+		"body": [
+			"document.getElementById('${1:id}')"
+		],
+		"description": "Get element by ID"
+	},
+	"Query Selector": {
+		"prefix": "qs",
+		"body": [
+			"document.querySelector('${1:selector}')"
+		],
+		"description": "Query selector"
+	},
+	"Query Selector All": {
+		"prefix": "qsa",
+		"body": [
+			"document.querySelectorAll('${1:selector}')"
+		],
+		"description": "Query selector all"
+	},
+	"Set InnerHTML": {
+		"prefix": "sethtml",
+		"body": [
+			"${1:element}.innerHTML = '${2:content}';"
+		],
+		"description": "Set innerHTML"
+	},
+	"Set TextContent": {
+		"prefix": "settext",
+		"body": [
+			"${1:element}.textContent = '${2:text}';"
+		],
+		"description": "Set textContent"
+	},
+	"Add Event Listener": {
+		"prefix": "addevent",
+		"body": [
+			"${1:element}.addEventListener('${2:event}', (${3:e}) => {",
+			"  $0",
+			"});"
+		],
+		"description": "Add event listener"
+	},
+	"Remove Event Listener": {
+		"prefix": "remevent",
+		"body": [
+			"${1:element}.removeEventListener('${2:event}', ${3:handler});"
+		],
+		"description": "Remove event listener"
+	},
+	"Prevent Default": {
+		"prefix": "prevent",
+		"body": [
+			"${1:event}.preventDefault();"
+		],
+		"description": "Prevent default event"
+	},
+	"Stop Propagation": {
+		"prefix": "stopprop",
+		"body": [
+			"${1:event}.stopPropagation();"
+		],
+		"description": "Stop event propagation"
+	},
+	"Create Element": {
+		"prefix": "celem",
+		"body": [
+			"document.createElement('${1:tag}')"
+		],
+		"description": "Create DOM element"
+	},
+	"Append Child": {
+		"prefix": "append",
+		"body": [
+			"${1:parent}.appendChild(${2:child});"
+		],
+		"description": "Append child to parent"
+	},
+	"Remove Child": {
+		"prefix": "removechild",
+		"body": [
+			"${1:parent}.removeChild(${2:child});"
+		],
+		"description": "Remove child from parent"
+	},
+	"Set Attribute": {
+		"prefix": "setattr",
+		"body": [
+			"${1:element}.setAttribute('${2:attr}', '${3:value}');"
+		],
+		"description": "Set element attribute"
+	},
+	"Get Attribute": {
+		"prefix": "getattr",
+		"body": [
+			"${1:element}.getAttribute('${2:attr}');"
+		],
+		"description": "Get element attribute"
+	},
+	"ClassList Add": {
+		"prefix": "cladd",
+		"body": [
+			"${1:element}.classList.add('${2:className}');"
+		],
+		"description": "Add class to element"
+	},
+	"ClassList Remove": {
+		"prefix": "clremove",
+		"body": [
+			"${1:element}.classList.remove('${2:className}');"
+		],
+		"description": "Remove class from element"
+	},
+	"ClassList Toggle": {
+		"prefix": "cltoggle",
+		"body": [
+			"${1:element}.classList.toggle('${2:className}');"
+		],
+		"description": "Toggle class on element"
+	},
+
+	"Promise": {
+		"prefix": "promise",
+		"body": [
+			"new Promise((resolve, reject) => {",
+			"  $0",
+			"});"
+		],
+		"description": "Create a new promise"
+	},
+	"Then Catch": {
+		"prefix": "thencatch",
+		"body": [
+			"${1:promise}",
+			"  .then(${2:result} => {",
+			"    $0",
+			"  })",
+			"  .catch(${3:error} => {",
+			"    console.error(${3:error});",
+			"  });"
+		],
+		"description": "Then/catch promise chain"
+	},
+	"Async/Await Try Catch": {
+		"prefix": "trycatch",
+		"body": [
+			"try {",
+			"  $0",
+			"} catch (error) {",
+			"  console.error(error);",
+			"}"
+		],
+		"description": "Async/await try/catch block"
+	},
+	"Fetch API": {
+		"prefix": "fetch",
+		"body": [
+			"fetch('${1:url}')",
+			"  .then(response => response.json())",
+			"  .then(data => {",
+			"    $0",
+			"  })",
+			"  .catch(error => console.error(error));"
+		],
+		"description": "Fetch API with promise"
+	},
+	"Async/Await Fetch": {
+		"prefix": "afetch",
+		"body": [
+			"try {",
+			"  const response = await fetch('${1:url}');",
+			"  const data = await response.json();",
+			"  $0",
+			"} catch (error) {",
+			"  console.error(error);",
+			"}"
+		],
+		"description": "Async/await fetch"
+	},
+	"Local Storage Set": {
+		"prefix": "lset",
+		"body": [
+			"localStorage.setItem('${1:key}', JSON.stringify(${2:value}));"
+		],
+		"description": "Set item in local storage"
+	},
+	"Local Storage Get": {
+		"prefix": "lget",
+		"body": [
+			"JSON.parse(localStorage.getItem('${1:key}'))"
+		],
+		"description": "Get item from local storage"
+	},
+	"Session Storage Set": {
+		"prefix": "sset",
+		"body": [
+			"sessionStorage.setItem('${1:key}', JSON.stringify(${2:value}));"
+		],
+		"description": "Set item in session storage"
+	},
+	"Session Storage Get": {
+		"prefix": "sget",
+		"body": [
+			"JSON.parse(sessionStorage.getItem('${1:key}'))"
+		],
+		"description": "Get item from session storage"
+	},
+	"Cookie Set": {
+		"prefix": "cookieSet",
+		"body": [
+			"document.cookie = '${1:name}=${2:value}; path=/; expires=${3:expires}';"
+		],
+		"description": "Set a cookie"
+	},
+	"Cookie Get": {
+		"prefix": "cookieGet",
+		"body": [
+			"document.cookie.split('; ').find(row => row.startsWith('${1:name}='))?.split('=')[1]"
+		],
+		"description": "Get a cookie value"
+	},
+	"Typeof": {
+		"prefix": "typeof",
+		"body": [
+			"typeof ${1:variable}"
+		],
+		"description": "Typeof operator"
+	},
+	"Instanceof": {
+		"prefix": "instanceof",
+		"body": [
+			"${1:object} instanceof ${2:Class}"
+		],
+		"description": "Instanceof operator"
+	},
+	"Is Array": {
+		"prefix": "isarr",
+		"body": [
+			"Array.isArray(${1:array})"
+		],
+		"description": "Check if variable is array"
+	},
+	"Is NaN": {
+		"prefix": "isnan",
+		"body": [
+			"isNaN(${1:value})"
+		],
+		"description": "Check if value is NaN"
+	},
+	"Is Finite": {
+		"prefix": "isfinite",
+		"body": [
+			"isFinite(${1:value})"
+		],
+		"description": "Check if value is finite"
+	},
+	"Is Null": {
+		"prefix": "isnull",
+		"body": [
+			"${1:value} === null"
+		],
+		"description": "Check if value is null"
+	},
+	"Is Undefined": {
+		"prefix": "isundef",
+		"body": [
+			"typeof ${1:value} === 'undefined'"
+		],
+		"description": "Check if value is undefined"
+	},
+	"Debounce": {
+		"prefix": "debounce",
+		"body": [
+			"function debounce(fn, delay) {",
+			"  let timeoutId;",
+			"  return function(...args) {",
+			"    clearTimeout(timeoutId);",
+			"    timeoutId = setTimeout(() => fn.apply(this, args), delay);",
+			"  };",
+			"}"
+		],
+		"description": "Debounce utility function"
+	},
+	"Throttle": {
+		"prefix": "throttle",
+		"body": [
+			"function throttle(fn, limit) {",
+			"  let inThrottle;",
+			"  return function(...args) {",
+			"    if (!inThrottle) {",
+			"      fn.apply(this, args);",
+			"      inThrottle = true;",
+			"      setTimeout(() => inThrottle = false, limit);",
+			"    }",
+			"  };",
+			"}"
+		],
+		"description": "Throttle utility function"
+	},
+	"Deep Clone": {
+		"prefix": "deepclone",
+		"body": [
+			"function deepClone(obj) {",
+			"  return JSON.parse(JSON.stringify(obj));",
+			"}"
+		],
+		"description": "Deep clone object"
+	},
+	"No Operation": {
+		"prefix": "noop",
+		"body": [
+			"const noop = () => {};"
+		],
+		"description": "No operation function"
+	},
+	"Once Function": {
+		"prefix": "once",
+		"body": [
+			"function once(fn) {",
+			"  let called = false;",
+			"  return function(...args) {",
+			"    if (!called) {",
+			"      called = true;",
+			"      return fn.apply(this, args);",
+			"    }",
+			"  };",
+			"}"
+		],
+		"description": "Function that can only be called once"
+	},
+	"ESM Import": {
+		"prefix": "imp",
+		"body": [
+			"import ${1:module} from '${2:module-name}';"
+		],
+		"description": "ESM import"
+	},
+	"ESM Export": {
+		"prefix": "exp",
+		"body": [
+			"export ${1:obj};"
+		],
+		"description": "ESM export"
+	},
+	"CommonJS Require": {
+		"prefix": "req",
+		"body": [
+			"const ${1:module} = require('${2:module-name}');"
+		],
+		"description": "CommonJS require"
+	},
+	"CommonJS Export": {
+		"prefix": "modexp",
+		"body": [
+			"module.exports = ${1:obj};"
+		],
+		"description": "CommonJS export"
+	}
+
+
+
+
+
+
+}

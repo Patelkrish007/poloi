@@ -1,0 +1,1115 @@
+{
+
+    "React Arrow Function Component": {
+        "prefix": "rafc",
+        "body": [
+            "const ${1:ComponentName} = (${2:props}) => {",
+            "  return (",
+            "    <div>${3}</div>",
+            "  );",
+            "};",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React arrow function component"
+    },
+    "React Arrow Function Component Export Named": {
+        "prefix": "rafcex",
+        "body": [
+            "export const ${1:ComponentName} = (${2:props}) => {",
+            "  return (",
+            "    <div>${3}</div>",
+            "  );",
+            "};"
+        ],
+        "description": "React arrow function component (named export)"
+    },
+    "React Arrow Function Component with PropTypes": {
+        "prefix": "rafcpt",
+        "body": [
+            "import PropTypes from 'prop-types';",
+            "const ${1:ComponentName} = (${2:props}) => {",
+            "  return (",
+            "    <div>${3}</div>",
+            "  );",
+            "};",
+            "${1:ComponentName}.propTypes = {",
+            "  ${4:prop}: PropTypes.${5:string},",
+            "};",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React arrow function component with PropTypes"
+    },
+    "React Class Component": {
+        "prefix": "rcc",
+        "body": [
+            "import React, { Component } from 'react';",
+            "class ${1:ComponentName} extends Component {",
+            "  render() {",
+            "    return (",
+            "      <div>${2}</div>",
+            "    );",
+            "  }",
+            "}",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React class component"
+    },
+    "React PureComponent": {
+        "prefix": "rpc",
+        "body": [
+            "import React, { PureComponent } from 'react';",
+            "class ${1:ComponentName} extends PureComponent {",
+            "  render() {",
+            "    return (",
+            "      <div>${2}</div>",
+            "    );",
+            "  }",
+            "}",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React PureComponent"
+    },
+    "React Memo": {
+        "prefix": "rmemo",
+        "body": [
+            "import React, { memo } from 'react';",
+            "const ${1:ComponentName} = memo((${2:props}) => {",
+            "  return (",
+            "    <div>${3}</div>",
+            "  );",
+            "});",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React.memo component"
+    },
+    "React ForwardRef": {
+        "prefix": "rforw",
+        "body": [
+            "import React, { forwardRef } from 'react';",
+            "const ${1:ComponentName} = forwardRef((${2:props}, ref) => {",
+            "  return (",
+            "    <div ref={ref}>${3}</div>",
+            "  );",
+            "});",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React forwardRef component"
+    },
+    "React Fragment": {
+        "prefix": "rfrag",
+        "body": [
+            "import React from 'react';",
+            "const ${1:ComponentName} = () => (",
+            "  <>",
+            "    ${2}",
+            "  </>",
+            ");",
+            "export default ${1:ComponentName};"
+        ],
+        "description": "React Fragment component"
+    },
+    "React Suspense": {
+        "prefix": "rsusp",
+        "body": [
+            "import React, { Suspense } from 'react';",
+            "const ${1:LazyComponent} = React.lazy(() => import('${2:./LazyComponent}'));",
+            "const ${3:ComponentName} = () => (",
+            "  <Suspense fallback={<div>Loading...</div>}>",
+            "    <${1:LazyComponent} />",
+            "  </Suspense>",
+            ");",
+            "export default ${3:ComponentName};"
+        ],
+        "description": "React Suspense (lazy loading)"
+    },
+    "React Error Boundary Class": {
+        "prefix": "rerrorb",
+        "body": [
+            "import React, { Component } from 'react';",
+            "class ${1:ErrorBoundary} extends Component {",
+            "  constructor(props) {",
+            "    super(props);",
+            "    this.state = { hasError: false };",
+            "  }",
+            "  static getDerivedStateFromError(error) {",
+            "    return { hasError: true };",
+            "  }",
+            "  componentDidCatch(error, info) {",
+            "    // Log error",
+            "  }",
+            "  render() {",
+            "    if (this.state.hasError) {",
+            "      return <div>Something went wrong.</div>;",
+            "    }",
+            "    return this.props.children;",
+            "  }",
+            "}",
+            "export default ${1:ErrorBoundary};"
+        ],
+        "description": "React Error Boundary class"
+    },
+
+    "useState import": {
+        "prefix": "imust",
+        "body": [
+            "import { useState } from 'react';"
+        ],
+        "description": "Import useState hook"
+    },
+    "useState basic": {
+        "prefix": "ustate",
+        "body": [
+            "const [${1:state}, set${2:State}] = useState(${3:defaultValue});"
+        ],
+        "description": "useState hook"
+    },
+    "useEffect import": {
+        "prefix": "imuef",
+        "body": [
+            "import { useEffect } from 'react';"
+        ],
+        "description": "Import useEffect hook"
+    },
+    "useEffect basic": {
+        "prefix": "ueff",
+        "body": [
+            "useEffect(() => {",
+            "  $0",
+            "}, [${1:deps}]);"
+        ],
+        "description": "useEffect hook"
+    },
+    "useLayoutEffect import": {
+        "prefix": "imulef",
+        "body": [
+            "import { useLayoutEffect } from 'react';"
+        ],
+        "description": "Import useLayoutEffect"
+    },
+    "useLayoutEffect basic": {
+        "prefix": "uleff",
+        "body": [
+            "useLayoutEffect(() => {",
+            "  $0",
+            "}, [${1:deps}]);"
+        ],
+        "description": "useLayoutEffect hook"
+    },
+    "useRef import": {
+        "prefix": "imurf",
+        "body": [
+            "import { useRef } from 'react';"
+        ],
+        "description": "Import useRef"
+    },
+    "useRef basic": {
+        "prefix": "uref",
+        "body": [
+            "const ${1:ref} = useRef(${2:null});"
+        ],
+        "description": "useRef hook"
+    },
+    "useCallback import": {
+        "prefix": "imucb",
+        "body": [
+            "import { useCallback } from 'react';"
+        ],
+        "description": "Import useCallback"
+    },
+    "useCallback basic": {
+        "prefix": "ucb",
+        "body": [
+            "const ${1:callback} = useCallback(() => {",
+            "  $0",
+            "}, [${2:deps}]);"
+        ],
+        "description": "useCallback hook"
+    },
+    "useMemo import": {
+        "prefix": "imumemo",
+        "body": [
+            "import { useMemo } from 'react';"
+        ],
+        "description": "Import useMemo"
+    },
+    "useMemo basic": {
+        "prefix": "umemo",
+        "body": [
+            "const ${1:memVal} = useMemo(() => ${2:value}, [${3:deps}]);"
+        ],
+        "description": "useMemo hook"
+    },
+    "useReducer import": {
+        "prefix": "imureducer",
+        "body": [
+            "import { useReducer } from 'react';"
+        ],
+        "description": "Import useReducer"
+    },
+    "useReducer basic": {
+        "prefix": "ureducer",
+        "body": [
+            "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState});"
+        ],
+        "description": "useReducer hook"
+    },
+
+    "create context": {
+        "prefix": "rctxcreate",
+        "body": [
+            "import { createContext } from 'react';",
+            "const ${1:Context} = createContext(${2:defaultValue});"
+        ],
+        "description": "Create React context"
+    },
+    "provide context": {
+        "prefix": "rctxprov",
+        "body": [
+            "<${1:Context}.Provider value={${2:value}}>",
+            "  ${3:children}",
+            "</${1:Context}.Provider>"
+        ],
+        "description": "Context provider"
+    },
+    "useContext import": {
+        "prefix": "imuctx",
+        "body": [
+            "import { useContext } from 'react';"
+        ],
+        "description": "Import useContext"
+    },
+    "useContext basic": {
+        "prefix": "uctx",
+        "body": [
+            "const ${1:val} = useContext(${2:Context});"
+        ],
+        "description": "useContext hook"
+    },
+
+    "useImperativeHandle import": {
+        "prefix": "imuih",
+        "body": [
+            "import { useImperativeHandle } from 'react';"
+        ],
+        "description": "Import useImperativeHandle"
+    },
+    "useImperativeHandle basic": {
+        "prefix": "uih",
+        "body": [
+            "useImperativeHandle(${1:ref}, () => ({",
+            "  ${2:methods}",
+            "}));"
+        ],
+        "description": "useImperativeHandle"
+    },
+    "useId import": {
+        "prefix": "imuid",
+        "body": [
+            "import { useId } from 'react';"
+        ],
+        "description": "Import useId"
+    },
+    "useId basic": {
+        "prefix": "uid",
+        "body": [
+            "const ${1:id} = useId();"
+        ],
+        "description": "useId hook"
+    },
+
+    "custom hook skeleton": {
+        "prefix": "chook",
+        "body": [
+            "import { useState, useEffect } from 'react';",
+            "function use${1:Custom}(${2:args}) {",
+            "  const [${3:state}, set${3/(.*)/${1:/capitalize}/}] = useState(${4:default});",
+            "  useEffect(() => {",
+            "    $0",
+            "  }, [${5:deps}]);",
+            "  return [${3:state}, set${3/(.*)/${1:/capitalize}/}];",
+            "}",
+            "export default use${1:Custom};"
+        ],
+        "description": "Custom React hook skeleton"
+    },
+    "HOC skeleton": {
+        "prefix": "hoc",
+        "body": [
+            "const ${1:withFeature} = (Component) => (props) => {",
+            "  // logic",
+            "  return <Component {...props} />;",
+            "};",
+            "export default ${1:withFeature};"
+        ],
+        "description": "Higher Order Component (HOC) skeleton"
+    },
+
+    "onChange handler (state)": {
+        "prefix": "onchstate",
+        "body": [
+            "const handleChange = (e) => {",
+            "  set${1:State}(e.target.value);",
+            "};"
+        ],
+        "description": "onChange handler for input"
+    },
+    "onClick handler": {
+        "prefix": "onclickh",
+        "body": [
+            "const handleClick = () => {",
+            "  $0",
+            "};"
+        ],
+        "description": "onClick handler"
+    },
+    "onSubmit handler (preventDefault)": {
+        "prefix": "onsubmith",
+        "body": [
+            "const handleSubmit = (e) => {",
+            "  e.preventDefault();",
+            "  $0",
+            "};"
+        ],
+        "description": "onSubmit handler with preventDefault"
+    },
+    "setState with prev": {
+        "prefix": "setprev",
+        "body": [
+            "set${1:State}(prev => prev + 1);"
+        ],
+        "description": "setState with previous value"
+    },
+    "toggle boolean state": {
+        "prefix": "togglebool",
+        "body": [
+            "set${1:Bool}(prev => !prev);"
+        ],
+        "description": "Toggle boolean state"
+    },
+
+    "JSX map array": {
+        "prefix": "jsxmap",
+        "body": [
+            "{${1:arr}.map((${2:item}, ${3:i}) => (",
+            "  <div key={${3:i}}>${2:item}</div>",
+            "))}"
+        ],
+        "description": "Map array to JSX"
+    },
+    "JSX conditional render": {
+        "prefix": "jsxif",
+        "body": [
+            "{${1:condition} && <div>${2:children}</div>}"
+        ],
+        "description": "JSX conditional render"
+    },
+    "JSX ternary render": {
+        "prefix": "jsxtern",
+        "body": [
+            "{${1:condition} ? <div>${2:yes}</div> : <div>${3:no}</div>}"
+        ],
+        "description": "JSX ternary render"
+    },
+    "JSX fragment": {
+        "prefix": "jsxfrag",
+        "body": [
+            "<> ${1:children} </>"
+        ],
+        "description": "JSX fragment"
+    },
+
+    "import react-router-dom": {
+        "prefix": "imrrd",
+        "body": [
+            "import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';"
+        ],
+        "description": "Import react-router-dom essentials"
+    },
+    "router skeleton": {
+        "prefix": "routersk",
+        "body": [
+            "<BrowserRouter>",
+            "  <Routes>",
+            "    <Route path='/' element={<${1:Home} />} />",
+            "    <Route path='/about' element={<${2:About} />} />",
+            "  </Routes>",
+            "</BrowserRouter>"
+        ],
+        "description": "Router skeleton"
+    },
+    "Link component": {
+        "prefix": "rLink",
+        "body": [
+            "<Link to='${1:/path}'>${2:label}</Link>"
+        ],
+        "description": "react-router Link"
+    },
+    "Navigate component": {
+        "prefix": "rNav",
+        "body": [
+            "<Navigate to='${1:/path}' />"
+        ],
+        "description": "react-router Navigate"
+    },
+
+    "React lazy import": {
+        "prefix": "rlazyim",
+        "body": [
+            "const ${1:Component} = React.lazy(() => import('${2:./Component}'));"
+        ],
+        "description": "React.lazy import"
+    },
+    "React Portal": {
+        "prefix": "rportal",
+        "body": [
+            "import { createPortal } from 'react-dom';",
+            "const ${1:PortalComponent} = () => {",
+            "  return createPortal(",
+            "    <div>${2:content}</div>,",
+            "    document.getElementById('${3:portal-root}')",
+            "  );",
+            "};"
+        ],
+        "description": "React Portal"
+    },
+    "React StrictMode": {
+        "prefix": "rstrict",
+        "body": [
+            "<React.StrictMode>",
+            "  ${1:children}",
+            "</React.StrictMode>"
+        ],
+        "description": "React StrictMode"
+    },
+
+    "propTypes definition": {
+        "prefix": "ptdef",
+        "body": [
+            "${1:Component}.propTypes = {",
+            "  ${2:prop}: PropTypes.${3:string},",
+            "};"
+        ],
+        "description": "PropTypes definition"
+    },
+    "defaultProps definition": {
+        "prefix": "dpdef",
+        "body": [
+            "${1:Component}.defaultProps = {",
+            "  ${2:prop}: ${3:value},",
+            "};"
+        ],
+        "description": "defaultProps definition"
+    },
+    "set displayName": {
+        "prefix": "rdispname",
+        "body": [
+            "${1:Component}.displayName = '${2:Name}';"
+        ],
+        "description": "Set displayName for component"
+    },
+
+    "import testing-library react": {
+        "prefix": "imrtl",
+        "body": [
+            "import { render, screen, fireEvent } from '@testing-library/react';"
+        ],
+        "description": "Import React Testing Library"
+    },
+    "jest test block": {
+        "prefix": "rtest",
+        "body": [
+            "test('${1:should ...}', () => {",
+            "  $0",
+            "});"
+        ],
+        "description": "Jest test block"
+    },
+    "describe block": {
+        "prefix": "rdescribe",
+        "body": [
+            "describe('${1:Component}', () => {",
+            "  $0",
+            "});"
+        ],
+        "description": "Jest describe block"
+    },
+    "it block": {
+        "prefix": "rit",
+        "body": [
+            "it('${1:should ...}', () => {",
+            "  $0",
+            "});"
+        ],
+        "description": "Jest it block"
+    },
+    "RTL render and query": {
+        "prefix": "rtlrender",
+        "body": [
+            "render(<${1:Component} ${2:props}/>);",
+            "const ${3:el} = screen.getBy${4:Role}('${5:label}');"
+        ],
+        "description": "Render and query with RTL"
+    },
+
+    "input controlled state": {
+        "prefix": "inputstate",
+        "body": [
+            "const [${1:value}, set${1/(.*)/${1:/capitalize}/}] = useState('');",
+            "<input value={${1:value}} onChange={e => set${1/(.*)/${1:/capitalize}/}(e.target.value)} />"
+        ],
+        "description": "Controlled input with state"
+    },
+    "input ref focus": {
+        "prefix": "inputreffocus",
+        "body": [
+            "const inputRef = useRef(null);",
+            "useEffect(() => {",
+            "  inputRef.current && inputRef.current.focus();",
+            "}, []);",
+            "<input ref={inputRef} />"
+        ],
+        "description": "Input with ref focus"
+    },
+
+    "console log react": {
+        "prefix": "logr",
+        "body": [
+            "console.log('[${1:Component}]', ${2:val});"
+        ],
+        "description": "Console log for React"
+    },
+    "export default component": {
+        "prefix": "expdc",
+        "body": [
+            "export default ${1:Component};"
+        ],
+        "description": "Export default component"
+    },
+    "export named component": {
+        "prefix": "expnc",
+        "body": [
+            "export { ${1:Component} };"
+        ],
+        "description": "Export named component"
+    },
+    "import React": {
+        "prefix": "imr",
+        "body": [
+            "import React from 'react';"
+        ],
+        "description": "Import React"
+    },
+    "import useEffect useState": {
+        "prefix": "imuest",
+        "body": [
+            "import { useEffect, useState } from 'react';"
+        ],
+        "description": "Import useEffect and useState"
+    },
+
+    "React useState with object": {
+        "prefix": "ustateobj",
+        "body": [
+            "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState({",
+            "  ${2:key1}: ${3:val1},",
+            "  ${4:key2}: ${5:val2}",
+            "});"
+        ],
+        "description": "useState with object state"
+    },
+    "React useEffect fetch data async": {
+        "prefix": "uefffetch",
+        "body": [
+            "useEffect(() => {",
+            "  let ignore = false;",
+            "  async function fetchData() {",
+            "    const res = await fetch('${1:url}');",
+            "    const data = await res.json();",
+            "    if (!ignore) {",
+            "      set${2:State}(data);",
+            "    }",
+            "  }",
+            "  fetchData();",
+            "  return () => { ignore = true };",
+            "}, [${3:deps}]);"
+        ],
+        "description": "useEffect with async data fetching and cleanup"
+    },
+    "React usePrevious hook": {
+        "prefix": "useprevhook",
+        "body": [
+            "import { useRef, useEffect } from 'react';",
+            "function usePrevious(value) {",
+            "  const ref = useRef();",
+            "  useEffect(() => {",
+            "    ref.current = value;",
+            "  });",
+            "  return ref.current;",
+            "}"
+        ],
+        "description": "Custom hook: usePrevious"
+    },
+    "React useToggle hook": {
+        "prefix": "usetoggle",
+        "body": [
+            "import { useState } from 'react';",
+            "function useToggle(initial = false) {",
+            "  const [on, setOn] = useState(initial);",
+            "  const toggle = () => setOn(prev => !prev);",
+            "  return [on, toggle];",
+            "}"
+        ],
+        "description": "Custom hook: useToggle"
+    },
+    "React useDebounce hook": {
+        "prefix": "usedebounce",
+        "body": [
+            "import { useEffect, useState } from 'react';",
+            "function useDebounce(value, delay) {",
+            "  const [debounced, setDebounced] = useState(value);",
+            "  useEffect(() => {",
+            "    const handler = setTimeout(() => setDebounced(value), delay);",
+            "    return () => clearTimeout(handler);",
+            "  }, [value, delay]);",
+            "  return debounced;",
+            "}"
+        ],
+        "description": "Custom hook: useDebounce"
+    },
+    "React useThrottle hook": {
+        "prefix": "usethrottle",
+        "body": [
+            "import { useEffect, useState } from 'react';",
+            "function useThrottle(value, limit) {",
+            "  const [throttled, setThrottled] = useState(value);",
+            "  useEffect(() => {",
+            "    const handler = setTimeout(() => setThrottled(value), limit);",
+            "    return () => clearTimeout(handler);",
+            "  }, [value, limit]);",
+            "  return throttled;",
+            "}"
+        ],
+        "description": "Custom hook: useThrottle"
+    },
+    "React useOnClickOutside hook": {
+        "prefix": "useonclickout",
+        "body": [
+            "import { useEffect } from 'react';",
+            "function useOnClickOutside(ref, handler) {",
+            "  useEffect(() => {",
+            "    const listener = event => {",
+            "      if (!ref.current || ref.current.contains(event.target)) return;",
+            "      handler(event);",
+            "    };",
+            "    document.addEventListener('mousedown', listener);",
+            "    return () => document.removeEventListener('mousedown', listener);",
+            "  }, [ref, handler]);",
+            "}"
+        ],
+        "description": "Custom hook: useOnClickOutside"
+    },
+    "React useInterval hook": {
+        "prefix": "useinterval",
+        "body": [
+            "import { useEffect, useRef } from 'react';",
+            "function useInterval(callback, delay) {",
+            "  const savedCallback = useRef();",
+            "  useEffect(() => {",
+            "    savedCallback.current = callback;",
+            "  });",
+            "  useEffect(() => {",
+            "    if (delay !== null) {",
+            "      const id = setInterval(() => savedCallback.current(), delay);",
+            "      return () => clearInterval(id);",
+            "    }",
+            "  }, [delay]);",
+            "}"
+        ],
+        "description": "Custom hook: useInterval"
+    },
+    "React useEventListener hook": {
+        "prefix": "useeventlistener",
+        "body": [
+            "import { useEffect, useRef } from 'react';",
+            "function useEventListener(eventName, handler, element = window) {",
+            "  const savedHandler = useRef();",
+            "  useEffect(() => { savedHandler.current = handler; }, [handler]);",
+            "  useEffect(() => {",
+            "    if (!element) return;",
+            "    const eventListener = event => savedHandler.current(event);",
+            "    element.addEventListener(eventName, eventListener);",
+            "    return () => element.removeEventListener(eventName, eventListener);",
+            "  }, [eventName, element]);",
+            "}"
+        ],
+        "description": "Custom hook: useEventListener"
+    },
+    "React useLocalStorage hook": {
+        "prefix": "uselocalstorage",
+        "body": [
+            "import { useState } from 'react';",
+            "function useLocalStorage(key, initialValue) {",
+            "  const [storedValue, setStoredValue] = useState(() => {",
+            "    try {",
+            "      const item = window.localStorage.getItem(key);",
+            "      return item ? JSON.parse(item) : initialValue;",
+            "    } catch (e) {",
+            "      return initialValue;",
+            "    }",
+            "  });",
+            "  const setValue = value => {",
+            "    try {",
+            "      setStoredValue(value);",
+            "      window.localStorage.setItem(key, JSON.stringify(value));",
+            "    } catch (e) {}",
+            "  };",
+            "  return [storedValue, setValue];",
+            "}"
+        ],
+        "description": "Custom hook: useLocalStorage"
+    },
+    "React useDarkMode hook": {
+        "prefix": "usedarkmode",
+        "body": [
+            "import { useEffect } from 'react';",
+            "function useDarkMode(on = true) {",
+            "  useEffect(() => {",
+            "    document.body.classList.toggle('dark-mode', on);",
+            "    return () => document.body.classList.remove('dark-mode');",
+            "  }, [on]);",
+            "}"
+        ],
+        "description": "Custom hook: useDarkMode"
+    },
+    "React useOnline hook": {
+        "prefix": "useonline",
+        "body": [
+            "import { useEffect, useState } from 'react';",
+            "function useOnline() {",
+            "  const [online, setOnline] = useState(navigator.onLine);",
+            "  useEffect(() => {",
+            "    const set = () => setOnline(navigator.onLine);",
+            "    window.addEventListener('online', set);",
+            "    window.addEventListener('offline', set);",
+            "    return () => {",
+            "      window.removeEventListener('online', set);",
+            "      window.removeEventListener('offline', set);",
+            "    };",
+            "  }, []);",
+            "  return online;",
+            "}"
+        ],
+        "description": "Custom hook: useOnline"
+    },
+    "React useWindowSize hook": {
+        "prefix": "usewindowsize",
+        "body": [
+            "import { useState, useEffect } from 'react';",
+            "function useWindowSize() {",
+            "  const [size, setSize] = useState([window.innerWidth, window.innerHeight]);",
+            "  useEffect(() => {",
+            "    const handler = () => setSize([window.innerWidth, window.innerHeight]);",
+            "    window.addEventListener('resize', handler);",
+            "    return () => window.removeEventListener('resize', handler);",
+            "  }, []);",
+            "  return size;",
+            "}"
+        ],
+        "description": "Custom hook: useWindowSize"
+    },
+    "React useDocumentTitle hook": {
+        "prefix": "usedoctitle",
+        "body": [
+            "import { useEffect } from 'react';",
+            "function useDocumentTitle(title) {",
+            "  useEffect(() => {",
+            "    document.title = title;",
+            "  }, [title]);",
+            "}"
+        ],
+        "description": "Custom hook: useDocumentTitle"
+    },
+    "React useHover hook": {
+        "prefix": "usehover",
+        "body": [
+            "import { useRef, useState, useEffect } from 'react';",
+            "function useHover() {",
+            "  const [hovered, setHovered] = useState(false);",
+            "  const ref = useRef();",
+            "  useEffect(() => {",
+            "    const node = ref.current;",
+            "    if (!node) return;",
+            "    const onEnter = () => setHovered(true);",
+            "    const onLeave = () => setHovered(false);",
+            "    node.addEventListener('mouseenter', onEnter);",
+            "    node.addEventListener('mouseleave', onLeave);",
+            "    return () => {",
+            "      node.removeEventListener('mouseenter', onEnter);",
+            "      node.removeEventListener('mouseleave', onLeave);",
+            "    };",
+            "  }, [ref]);",
+            "  return [ref, hovered];",
+            "}"
+        ],
+        "description": "Custom hook: useHover"
+    },
+    "React useOutsideClick for modal": {
+        "prefix": "useoutclick",
+        "body": [
+            "import { useEffect } from 'react';",
+            "function useOutsideClick(ref, callback) {",
+            "  useEffect(() => {",
+            "    const handler = event => {",
+            "      if (ref.current && !ref.current.contains(event.target)) {",
+            "        callback(event);",
+            "      }",
+            "    };",
+            "    document.addEventListener('mousedown', handler);",
+            "    return () => document.removeEventListener('mousedown', handler);",
+            "  }, [ref, callback]);",
+            "}"
+        ],
+        "description": "Custom hook: useOutsideClick for modal"
+    },
+    "React useIsMounted hook": {
+        "prefix": "useismounted",
+        "body": [
+            "import { useRef, useEffect } from 'react';",
+            "function useIsMounted() {",
+            "  const isMounted = useRef(false);",
+            "  useEffect(() => {",
+            "    isMounted.current = true;",
+            "    return () => { isMounted.current = false; };",
+            "  }, []);",
+            "  return isMounted;",
+            "}"
+        ],
+        "description": "Custom hook: useIsMounted"
+    },
+    "React useTimeout hook": {
+        "prefix": "usetimeout",
+        "body": [
+            "import { useEffect, useRef } from 'react';",
+            "function useTimeout(callback, delay) {",
+            "  const savedCallback = useRef();",
+            "  useEffect(() => { savedCallback.current = callback }, [callback]);",
+            "  useEffect(() => {",
+            "    if (delay !== null) {",
+            "      const id = setTimeout(() => savedCallback.current(), delay);",
+            "      return () => clearTimeout(id);",
+            "    }",
+            "  }, [delay]);",
+            "}"
+        ],
+        "description": "Custom hook: useTimeout"
+    },
+    "React ES7 class property arrow method": {
+        "prefix": "rclassarrowm",
+        "body": [
+            "class ${1:Component} extends React.Component {",
+            "  ${2:method} = (${3:params}) => {",
+            "    $0",
+            "  }",
+            "}"
+        ],
+        "description": "Class property arrow method"
+    },
+    "React getDerivedStateFromProps": {
+        "prefix": "rgetdsp",
+        "body": [
+            "static getDerivedStateFromProps(nextProps, prevState) {",
+            "  $0",
+            "  return null;",
+            "}"
+        ],
+        "description": "getDerivedStateFromProps lifecycle"
+    },
+    "React getSnapshotBeforeUpdate": {
+        "prefix": "rgetsbu",
+        "body": [
+            "getSnapshotBeforeUpdate(prevProps, prevState) {",
+            "  $0",
+            "  return null;",
+            "}"
+        ],
+        "description": "getSnapshotBeforeUpdate lifecycle"
+    },
+
+    "Redux slice (RTK)": {
+        "prefix": "rdslice",
+        "body": [
+            "import { createSlice } from '@reduxjs/toolkit';",
+            "const ${1:sliceName}Slice = createSlice({",
+            "  name: '${1:sliceName}',",
+            "  initialState: ${2:{}},",
+            "  reducers: {",
+            "    ${3:action}(state, action) {",
+            "      $0",
+            "    }",
+            "  },",
+            "});",
+            "export const { ${3:action} } = ${1:sliceName}Slice.actions;",
+            "export default ${1:sliceName}Slice.reducer;"
+        ],
+        "description": "Redux Toolkit createSlice"
+    },
+    "Redux selector": {
+        "prefix": "rdsel",
+        "body": [
+            "export const select${1:Feature} = state => state.${2:feature};"
+        ],
+        "description": "Redux selector"
+    },
+    "Redux useSelector": {
+        "prefix": "rduseselector",
+        "body": [
+            "import { useSelector } from 'react-redux';",
+            "const ${1:data} = useSelector(${2:selector});"
+        ],
+        "description": "Redux useSelector hook"
+    },
+    "Redux useDispatch": {
+        "prefix": "rdusedispatch",
+        "body": [
+            "import { useDispatch } from 'react-redux';",
+            "const dispatch = useDispatch();"
+        ],
+        "description": "Redux useDispatch hook"
+    },
+    "Redux thunk (async action)": {
+        "prefix": "rdthunk",
+        "body": [
+            "export const ${1:asyncAction} = () => async (dispatch, getState) => {",
+            "  $0",
+            "};"
+        ],
+        "description": "Redux thunk async action"
+    },
+    "Redux Toolkit asyncThunk": {
+        "prefix": "rdctasync",
+        "body": [
+            "import { createAsyncThunk } from '@reduxjs/toolkit';",
+            "export const ${1:fetchName} = createAsyncThunk(",
+            "  '${2:slice}/fetchName',",
+            "  async (${3:args}, thunkAPI) => {",
+            "    $0",
+            "  }",
+            ");"
+        ],
+        "description": "Redux Toolkit createAsyncThunk"
+    },
+    "Redux persist config": {
+        "prefix": "rdpersist",
+        "body": [
+            "import storage from 'redux-persist/lib/storage';",
+            "export const persistConfig = {",
+            "  key: '${1:root}',",
+            "  storage,",
+            "  whitelist: [${2:keys}]",
+            "};"
+        ],
+        "description": "Redux Persist config"
+    },
+    "Redux store with middleware": {
+        "prefix": "rdstoremw",
+        "body": [
+            "import { configureStore } from '@reduxjs/toolkit';",
+            "import ${1:reducer} from './${2:reducer}';",
+            "const store = configureStore({",
+            "  reducer: { ${3:slice}: ${1:reducer} },",
+            "  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(${4:middleware}),",
+            "});",
+            "export default store;"
+        ],
+        "description": "Redux store with middleware"
+    },
+    "Redux toolkit combineReducers": {
+        "prefix": "rdctcombine",
+        "body": [
+            "import { combineReducers } from '@reduxjs/toolkit';",
+            "const rootReducer = combineReducers({",
+            "  ${1:feature}: ${2:featureReducer},",
+            "});",
+            "export default rootReducer;"
+        ],
+        "description": "combineReducers with Redux Toolkit"
+    },
+
+    "React Native stylesheet": {
+        "prefix": "rnstyle",
+        "body": [
+            "import { StyleSheet } from 'react-native';",
+            "const styles = StyleSheet.create({",
+            "  container: {",
+            "    flex: 1,",
+            "    justifyContent: 'center',",
+            "    alignItems: 'center',",
+            "  },",
+            "});",
+            "export default styles;"
+        ],
+        "description": "React Native StyleSheet"
+    },
+    "React Native FlatList": {
+        "prefix": "rnflatlist",
+        "body": [
+            "<FlatList",
+            "  data={${1:data}}",
+            "  keyExtractor={item => item.${2:id}}",
+            "  renderItem={({ item }) => (",
+            "    <${3:Component} {...item} />",
+            "  )}",
+            "/>"
+        ],
+        "description": "React Native FlatList"
+    },
+    "React Native TextInput controlled": {
+        "prefix": "rninput",
+        "body": [
+            "const [${1:value}, set${2:Value}] = useState('');",
+            "<TextInput",
+            "  value={${1:value}}",
+            "  onChangeText={set${2:Value}}",
+            "  placeholder='${3:placeholder}'",
+            "/>"
+        ],
+        "description": "React Native controlled TextInput"
+    },
+    "React Native Button": {
+        "prefix": "rnbutton",
+        "body": [
+            "<Button",
+            "  title='${1:Button}'",
+            "  onPress={${2:handler}}",
+            "/>"
+        ],
+        "description": "React Native Button"
+    },
+    "React Native useWindowDimensions": {
+        "prefix": "rnuwd",
+        "body": [
+            "import { useWindowDimensions } from 'react-native';",
+            "const { width, height } = useWindowDimensions();"
+        ],
+        "description": "React Native useWindowDimensions"
+    },
+    "React Native ScrollView": {
+        "prefix": "rnscroll",
+        "body": [
+            "<ScrollView style={${1:styles.container}}>",
+            "  ${2:children}",
+            "</ScrollView>"
+        ],
+        "description": "React Native ScrollView"
+    },
+    "React Native SafeAreaView": {
+        "prefix": "rnsafea",
+        "body": [
+            "import { SafeAreaView } from 'react-native';",
+            "<SafeAreaView style={${1:styles.container}}>",
+            "  ${2:children}",
+            "</SafeAreaView>"
+        ],
+        "description": "React Native SafeAreaView"
+    }
+}

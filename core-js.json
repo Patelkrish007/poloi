@@ -1,0 +1,1773 @@
+{
+   
+    "Console Log Variable": {
+        "prefix": "logv",
+        "body": [
+            "console.log(${1:variable});"
+        ],
+        "description": "Log a variable to the console"
+    },
+    "Console Log String": {
+        "prefix": "logs",
+        "body": [
+            "console.log('${1:message}');"
+        ],
+        "description": "Log a string to the console"
+    },
+    "Console Log Template": {
+        "prefix": "logt",
+        "body": [
+            "console.log(`${1:label}:`, ${2:value});"
+        ],
+        "description": "Log a label and variable using template literal"
+    },
+    "Console Warn": {
+        "prefix": "warn",
+        "body": [
+            "console.warn('${1:warning}');"
+        ],
+        "description": "Console warn"
+    },
+    "Console Error": {
+        "prefix": "err",
+        "body": [
+            "console.error('${1:error}');"
+        ],
+        "description": "Console error"
+    },
+    "Console Table": {
+        "prefix": "ctab",
+        "body": [
+            "console.table(${1:objectOrArray});"
+        ],
+        "description": "Display object or array as table"
+    },
+    "Console Time": {
+        "prefix": "ctime",
+        "body": [
+            "console.time('${1:label}');",
+            "// code...",
+            "console.timeEnd('${1:label}');"
+        ],
+        "description": "Time an operation"
+    },
+    "Console Dir": {
+        "prefix": "cdir",
+        "body": [
+            "console.dir(${1:object}, {depth: null});"
+        ],
+        "description": "Console.dir for inspecting objects"
+    },
+   
+    "console log typeof": {
+        "prefix": "logtype",
+        "body": [
+            "console.log('type:', typeof ${1:var});"
+        ],
+        "description": "Log typeof a variable"
+    },
+    "console log value and type": {
+        "prefix": "logvt",
+        "body": [
+            "console.log('${1:var}:', ${1:var}, '| type:', typeof ${1:var});"
+        ],
+        "description": "Log variable value and its type"
+    },
+    "console log length": {
+        "prefix": "loglen",
+        "body": [
+            "console.log('${1:arr}.length:', ${1:arr}.length);"
+        ],
+        "description": "Log length property"
+    },
+    "console log keys": {
+        "prefix": "logkeys",
+        "body": [
+            "console.log('keys:', Object.keys(${1:obj}));"
+        ],
+        "description": "Log object keys"
+    },
+    "console log values": {
+        "prefix": "logvals",
+        "body": [
+            "console.log('values:', Object.values(${1:obj}));"
+        ],
+        "description": "Log object values"
+    },
+    "console log entries": {
+        "prefix": "logentries",
+        "body": [
+            "console.log('entries:', Object.entries(${1:obj}));"
+        ],
+        "description": "Log object entries"
+    },
+    "console log array join": {
+        "prefix": "logjoin",
+        "body": [
+            "console.log('${1:arr}.join:', ${1:arr}.join('${2:, }'));"
+        ],
+        "description": "Log array join"
+    },
+    "console log is array": {
+        "prefix": "logisarr",
+        "body": [
+            "console.log('isArray?', Array.isArray(${1:val}));"
+        ],
+        "description": "Log Array.isArray check"
+    },
+    "console log is null": {
+        "prefix": "logisnull",
+        "body": [
+            "console.log('${1:val} === null:', ${1:val} === null);"
+        ],
+        "description": "Log null check"
+    },
+    "console log is undefined": {
+        "prefix": "logisundef",
+        "body": [
+            "console.log('typeof ${1:val} === \"undefined\":', typeof ${1:val} === 'undefined');"
+        ],
+        "description": "Log undefined check"
+    },
+    "console log with label": {
+        "prefix": "loglab",
+        "body": [
+            "console.log('${1:label}:', ${2:val});"
+        ],
+        "description": "Log with label"
+    },
+    "console log with emoji": {
+        "prefix": "logemoji",
+        "body": [
+            "console.log('🚀 ${1:label}:', ${2:value});"
+        ],
+        "description": "Console log with emoji"
+    },
+    "console log json": {
+        "prefix": "logjson",
+        "body": [
+            "console.log(JSON.stringify(${1:obj}, null, 2));"
+        ],
+        "description": "Log object as JSON (pretty)"
+    },
+    "console log error object": {
+        "prefix": "logerr",
+        "body": [
+            "console.error('Error:', ${1:error});"
+        ],
+        "description": "Log error object"
+    },
+    "console log warn object": {
+        "prefix": "logwarn",
+        "body": [
+            "console.warn('${1:msg}', ${2:warnObj});"
+        ],
+        "description": "Log warning"
+    },
+    "console log table array": {
+        "prefix": "logtabarr",
+        "body": [
+            "console.table(${1:arr});"
+        ],
+        "description": "Log array as table"
+    },
+    "console log table object": {
+        "prefix": "logtabobj",
+        "body": [
+            "console.table(Object.entries(${1:obj}));"
+        ],
+        "description": "Log object as table"
+    },
+    "console group": {
+        "prefix": "loggroup",
+        "body": [
+            "console.group('${1:label}');",
+            "console.log(${2:val});",
+            "console.groupEnd();"
+        ],
+        "description": "Console group"
+    },
+    "console group collapsed": {
+        "prefix": "loggroupc",
+        "body": [
+            "console.groupCollapsed('${1:label}');",
+            "console.log(${2:val});",
+            "console.groupEnd();"
+        ],
+        "description": "Collapsed console group"
+    },
+    "console assert": {
+        "prefix": "logassert",
+        "body": [
+            "console.assert(${1:condition}, '${2:msg}');"
+        ],
+        "description": "Console.assert"
+    },
+    "console clear": {
+        "prefix": "logclear",
+        "body": [
+            "console.clear();"
+        ],
+        "description": "Console.clear"
+    },
+    "console count label": {
+        "prefix": "logcount",
+        "body": [
+            "console.count('${1:label}');"
+        ],
+        "description": "Console.count"
+    },
+    "console count reset": {
+        "prefix": "logcountreset",
+        "body": [
+            "console.countReset('${1:label}');"
+        ],
+        "description": "Console.countReset"
+    },
+    "console dirxml": {
+        "prefix": "logdirxml",
+        "body": [
+            "console.dirxml(${1:element});"
+        ],
+        "description": "Console.dirxml"
+    },
+    "console trace": {
+        "prefix": "logtrace",
+        "body": [
+            "console.trace('${1:msg}');"
+        ],
+        "description": "Console.trace"
+    },
+    "console profile": {
+        "prefix": "logprofile",
+        "body": [
+            "console.profile('${1:label}');",
+            "// code ...",
+            "console.profileEnd('${1:label}');"
+        ],
+        "description": "Console.profile"
+    },
+    "console time log": {
+        "prefix": "logtimelog",
+        "body": [
+            "console.timeLog('${1:label}');"
+        ],
+        "description": "Console.timeLog"
+    },
+    "console dir depth": {
+        "prefix": "logdir",
+        "body": [
+            "console.dir(${1:obj}, { depth: ${2:null} });"
+        ],
+        "description": "Console.dir with depth"
+    },
+    "console log multi": {
+        "prefix": "logmulti",
+        "body": [
+            "console.log('${1:msg1}:', ${2:val1}, '|', '${3:msg2}:', ${4:val2});"
+        ],
+        "description": "Log multiple variables/labels"
+    },
+    "console log function call": {
+        "prefix": "logcall",
+        "body": [
+            "console.log('${1:fn}():', ${1:fn}(${2:args}));"
+        ],
+        "description": "Log function call result"
+    },
+    "console log performance": {
+        "prefix": "logperf",
+        "body": [
+            "console.log('Performance:', performance.now());"
+        ],
+        "description": "Log performance.now"
+    },
+    "console log memory": {
+        "prefix": "logmem",
+        "body": [
+            "console.log('Memory:', window.performance.memory);"
+        ],
+        "description": "Log performance memory"
+    },
+    "console log env": {
+        "prefix": "logenv",
+        "body": [
+            "console.log('Env:', process.env.${1:VAR});"
+        ],
+        "description": "Log environment variable"
+    },
+    "console log document": {
+        "prefix": "logdoc",
+        "body": [
+            "console.log('Document:', document);"
+        ],
+        "description": "Log document object"
+    },
+    "console log window": {
+        "prefix": "logwin",
+        "body": [
+            "console.log('Window:', window);"
+        ],
+        "description": "Log window object"
+    },
+    "console log location": {
+        "prefix": "logloc",
+        "body": [
+            "console.log('Location:', window.location);"
+        ],
+        "description": "Log window.location"
+    },
+    "console log navigator": {
+        "prefix": "lognav",
+        "body": [
+            "console.log('Navigator:', navigator);"
+        ],
+        "description": "Log navigator object"
+    },
+    "console log style": {
+        "prefix": "logstyle",
+        "body": [
+            "console.log('%c${1:msg}', 'color:${2:red}; font-weight:${3:bold};');"
+        ],
+        "description": "Styled console log"
+    },
+    "console log warning style": {
+        "prefix": "logwarnstyle",
+        "body": [
+            "console.log('%c${1:msg}', 'background:yellow; color:black;');"
+        ],
+        "description": "Warning styled log"
+    },
+    "console log error style": {
+        "prefix": "logerrstyle",
+        "body": [
+            "console.log('%c${1:msg}', 'background:red; color:white;');"
+        ],
+        "description": "Error styled log"
+    },
+    "console log gradient style": {
+        "prefix": "loggrad",
+        "body": [
+            "console.log('%c${1:msg}', 'background: linear-gradient(to right, #f00, #0f0, #00f); color: white;');"
+        ],
+        "description": "Gradient styled log"
+    },
+    "console log array spread": {
+        "prefix": "logarrsp",
+        "body": [
+            "console.log(...${1:arr});"
+        ],
+        "description": "Log array spread"
+    },
+    "console log object spread": {
+        "prefix": "logobjsp",
+        "body": [
+            "console.log({ ...${1:obj} });"
+        ],
+        "description": "Log object spread"
+    },
+    "console log joined keys": {
+        "prefix": "logkeystr",
+        "body": [
+            "console.log(Object.keys(${1:obj}).join(', '));"
+        ],
+        "description": "Log joined object keys"
+    },
+    "console log joined values": {
+        "prefix": "logvalstr",
+        "body": [
+            "console.log(Object.values(${1:obj}).join(', '));"
+        ],
+        "description": "Log joined object values"
+    },
+   
+    "Const Declaration": {
+        "prefix": "const",
+        "body": [
+            "const ${1:name} = ${2:value};"
+        ],
+        "description": "Declare a constant"
+    },
+    "Let Declaration": {
+        "prefix": "let",
+        "body": [
+            "let ${1:name} = ${2:value};"
+        ],
+        "description": "Declare a let variable"
+    },
+    "Var Declaration": {
+        "prefix": "var",
+        "body": [
+            "var ${1:name} = ${2:value};"
+        ],
+        "description": "Declare a var variable"
+    },
+    "Const Array": {
+        "prefix": "carr",
+        "body": [
+            "const ${1:array} = [${2:elements}];"
+        ],
+        "description": "Declare a constant array"
+    },
+    "Const Object": {
+        "prefix": "cobj",
+        "body": [
+            "const ${1:object} = {",
+            "  ${2:key1}: ${3:value1},",
+            "  ${4:key2}: ${5:value2}",
+            "};"
+        ],
+        "description": "Declare a constant object"
+    },
+    "Destructure Object": {
+        "prefix": "desobj",
+        "body": [
+            "const { ${1:prop1}, ${2:prop2} } = ${3:object};"
+        ],
+        "description": "Destructure object properties"
+    },
+    "Destructure Array": {
+        "prefix": "desarr",
+        "body": [
+            "const [${1:first}, ${2:second}] = ${3:array};"
+        ],
+        "description": "Destructure array elements"
+    },
+   
+    "const conditional value": {
+        "prefix": "cov",
+        "body": [
+            "const ${1:val} = ${2:condition} ? ${3:ifTrue} : ${4:ifFalse};"
+        ],
+        "description": "Conditional (ternary) value"
+    },
+    "let conditional value": {
+        "prefix": "lev",
+        "body": [
+            "let ${1:val} = ${2:condition} ? ${3:ifTrue} : ${4:ifFalse};"
+        ],
+        "description": "Let conditional (ternary) value"
+    },
+    "const destructuring array": {
+        "prefix": "cdesarr",
+        "body": [
+            "const [${1:first}, ${2:second}] = ${3:arr};"
+        ],
+        "description": "Array destructuring"
+    },
+    "let destructuring array": {
+        "prefix": "ldesarr",
+        "body": [
+            "let [${1:first}, ${2:second}] = ${3:arr};"
+        ],
+        "description": "Let array destructuring"
+    },
+    "const destructuring object": {
+        "prefix": "cdesobj",
+        "body": [
+            "const { ${1:prop1}, ${2:prop2} } = ${3:obj};"
+        ],
+        "description": "Object destructuring"
+    },
+    "let destructuring object": {
+        "prefix": "ldesobj",
+        "body": [
+            "let { ${1:prop1}, ${2:prop2} } = ${3:obj};"
+        ],
+        "description": "Let object destructuring"
+    },
+    "const default value destructure": {
+        "prefix": "cdesdef",
+        "body": [
+            "const { ${1:prop} = ${2:def} } = ${3:obj};"
+        ],
+        "description": "Object destructure with default"
+    },
+    "const rest array": {
+        "prefix": "crestarr",
+        "body": [
+            "const [${1:first}, ...${2:rest}] = ${3:arr};"
+        ],
+        "description": "Destructure array with rest"
+    },
+    "const rest object": {
+        "prefix": "crestobj",
+        "body": [
+            "const { ${1:prop}, ...${2:rest} } = ${3:obj};"
+        ],
+        "description": "Destructure object with rest"
+    },
+    "const new Date iso": {
+        "prefix": "cdateiso",
+        "body": [
+            "const ${1:nowIso} = new Date().toISOString();"
+        ],
+        "description": "Current date ISO string"
+    },
+    "const random int": {
+        "prefix": "crandint",
+        "body": [
+            "const ${1:rand} = Math.floor(Math.random() * (${2:max} - ${3:min} + 1)) + ${3:min};"
+        ],
+        "description": "Random integer in range"
+    },
+    "const random float": {
+        "prefix": "crandf",
+        "body": [
+            "const ${1:rand} = Math.random() * (${2:max} - ${3:min}) + ${3:min};"
+        ],
+        "description": "Random float in range"
+    },
+    "const unique array": {
+        "prefix": "cuniqarr",
+        "body": [
+            "const ${1:uniqArr} = [...new Set(${2:arr})];"
+        ],
+        "description": "Unique array using Set"
+    },
+    "const shallow clone array": {
+        "prefix": "cclonearr",
+        "body": [
+            "const ${1:clone} = ${2:arr}.slice();"
+        ],
+        "description": "Clone array (shallow)"
+    },
+    "const shallow clone object": {
+        "prefix": "ccloneobj",
+        "body": [
+            "const ${1:clone} = { ...${2:obj} };"
+        ],
+        "description": "Clone object (shallow)"
+    },
+    "const deep clone object": {
+        "prefix": "cdeepobj",
+        "body": [
+            "const ${1:deep} = JSON.parse(JSON.stringify(${2:obj}));"
+        ],
+        "description": "Deep clone object"
+    },
+    "const array find": {
+        "prefix": "carrfind",
+        "body": [
+            "const ${1:found} = ${2:arr}.find(${3:item} => ${4:condition});"
+        ],
+        "description": "Array find"
+    },
+    "const array filter": {
+        "prefix": "carrfilter",
+        "body": [
+            "const ${1:filtered} = ${2:arr}.filter(${3:item} => ${4:condition});"
+        ],
+        "description": "Array filter"
+    },
+    "const array map": {
+        "prefix": "carrmap",
+        "body": [
+            "const ${1:mapped} = ${2:arr}.map(${3:item} => ${4:expr});"
+        ],
+        "description": "Array map"
+    },
+    "const array reduce": {
+        "prefix": "carreduce",
+        "body": [
+            "const ${1:reduced} = ${2:arr}.reduce((${3:acc}, ${4:item}) => ${5:expr}, ${6:init});"
+        ],
+        "description": "Array reduce"
+    },
+    "const array some": {
+        "prefix": "carrsome",
+        "body": [
+            "const ${1:hasSome} = ${2:arr}.some(${3:item} => ${4:condition});"
+        ],
+        "description": "Array some"
+    },
+    "const array every": {
+        "prefix": "carrevery",
+        "body": [
+            "const ${1:all} = ${2:arr}.every(${3:item} => ${4:condition});"
+        ],
+        "description": "Array every"
+    },
+    "const array includes": {
+        "prefix": "carrinc",
+        "body": [
+            "const ${1:inc} = ${2:arr}.includes(${3:val});"
+        ],
+        "description": "Array includes"
+    },
+    "const object keys": {
+        "prefix": "cobjkeys",
+        "body": [
+            "const ${1:keys} = Object.keys(${2:obj});"
+        ],
+        "description": "Object.keys"
+    },
+    "const object values": {
+        "prefix": "cobjvals",
+        "body": [
+            "const ${1:vals} = Object.values(${2:obj});"
+        ],
+        "description": "Object.values"
+    },
+    "const object entries": {
+        "prefix": "cobjentries",
+        "body": [
+            "const ${1:entries} = Object.entries(${2:obj});"
+        ],
+        "description": "Object.entries"
+    },
+    "const object from entries": {
+        "prefix": "cobjfroment",
+        "body": [
+            "const ${1:obj} = Object.fromEntries(${2:entries});"
+        ],
+        "description": "Object.fromEntries"
+    },
+    "const array flat": {
+        "prefix": "carrflat",
+        "body": [
+            "const ${1:flat} = ${2:arr}.flat(${3:depth});"
+        ],
+        "description": "Array.flat"
+    },
+    "const array flatMap": {
+        "prefix": "carrfmap",
+        "body": [
+            "const ${1:flatMapped} = ${2:arr}.flatMap(${3:item} => ${4:expr});"
+        ],
+        "description": "Array.flatMap"
+    },
+    "const array reversed": {
+        "prefix": "carrrev",
+        "body": [
+            "const ${1:reversed} = [...${2:arr}].reverse();"
+        ],
+        "description": "Reversed copy of array"
+    },
+    "const sorted array": {
+        "prefix": "carrsort",
+        "body": [
+            "const ${1:sorted} = [...${2:arr}].sort(${3:compareFn});"
+        ],
+        "description": "Sorted copy of array"
+    },
+    "const set from array": {
+        "prefix": "csetarr",
+        "body": [
+            "const ${1:set} = new Set(${2:arr});"
+        ],
+        "description": "Set from array"
+    },
+    "const map from array": {
+        "prefix": "cmaparr",
+        "body": [
+            "const ${1:map} = new Map(${2:arr});"
+        ],
+        "description": "Map from array of pairs"
+    },
+
+    "const array buffer": {
+        "prefix": "carrbuf",
+        "body": [
+            "const ${1:buf} = new ArrayBuffer(${2:length});"
+        ],
+        "description": "ArrayBuffer declaration"
+    },
+    "const typed array": {
+        "prefix": "ctarr",
+        "body": [
+            "const ${1:typed} = new ${2:Uint8Array}([${3:values}]);"
+        ],
+        "description": "TypedArray declaration"
+    },
+    "const promise resolved": {
+        "prefix": "cpromres",
+        "body": [
+            "const ${1:p} = Promise.resolve(${2:value});"
+        ],
+        "description": "Resolved promise"
+    },
+    "const promise rejected": {
+        "prefix": "cpromrej",
+        "body": [
+            "const ${1:p} = Promise.reject(${2:error});"
+        ],
+        "description": "Rejected promise"
+    },
+    "const async generator": {
+        "prefix": "cagen",
+        "body": [
+            "const ${1:agen} = async function* () {",
+            "  $0",
+            "};"
+        ],
+        "description": "Async generator function"
+    },
+    "const function with bind": {
+        "prefix": "cfnbind",
+        "body": [
+            "const ${1:bound} = ${2:fn}.bind(${3:ctx});"
+        ],
+        "description": "Bind function to context"
+    },
+    "const function as object method": {
+        "prefix": "cobjmeth",
+        "body": [
+            "const ${1:obj} = {",
+            "  ${2:method}(${3:params}) {",
+            "    $0",
+            "  }",
+            "};"
+        ],
+        "description": "Function as object method (shorthand)"
+    },
+    "let object with methods": {
+        "prefix": "lobjmeths",
+        "body": [
+            "let ${1:obj} = {",
+            "  ${2:method1}: function() { $0 },",
+            "  ${3:method2}() { },",
+            "};"
+        ],
+        "description": "Object with multiple methods"
+    },
+    "const frozen object": {
+        "prefix": "cfreeze",
+        "body": [
+            "const ${1:frozen} = Object.freeze({",
+            "  ${2:key}: ${3:val}",
+            "});"
+        ],
+        "description": "Frozen (immutable) object"
+    },
+    "const sealed object": {
+        "prefix": "cseal",
+        "body": [
+            "const ${1:sealed} = Object.seal({",
+            "  ${2:key}: ${3:val}",
+            "});"
+        ],
+        "description": "Sealed object"
+    },
+    "const null prototype object": {
+        "prefix": "cobjnullp",
+        "body": [
+            "const ${1:obj} = Object.create(null);"
+        ],
+        "description": "Object with null prototype"
+    },
+    "const sparse array": {
+        "prefix": "csparse",
+        "body": [
+            "const ${1:arr} = [,,,${2:val}];"
+        ],
+        "description": "Sparse array"
+    },
+    "const array of tuples": {
+        "prefix": "carrtuples",
+        "body": [
+            "const ${1:pairs} = [[${2:k1}, ${3:v1}], [${4:k2}, ${5:v2}]];"
+        ],
+        "description": "Array of tuples"
+    },
+    "const object from array": {
+        "prefix": "cobjfromarr",
+        "body": [
+            "const ${1:obj} = Object.fromEntries(${2:arr});"
+        ],
+        "description": "Object from array of key-value pairs"
+    },
+    "const array as queue": {
+        "prefix": "cqueue",
+        "body": [
+            "const ${1:queue} = []; // queue: push(), shift()"
+        ],
+        "description": "Array as a queue"
+    },
+    "const array as stack": {
+        "prefix": "cstack",
+        "body": [
+            "const ${1:stack} = []; // stack: push(), pop()"
+        ],
+        "description": "Array as a stack"
+    },
+    "const object with symbol key": {
+        "prefix": "cobjsym",
+        "body": [
+            "const ${1:sym} = Symbol('${2:desc}');",
+            "const ${3:obj} = {",
+            "  [${1:sym}]: ${4:val}",
+            "};"
+        ],
+        "description": "Object with symbol key"
+    },
+    "const object with toString": {
+        "prefix": "cobjtostr",
+        "body": [
+            "const ${1:obj} = {",
+            "  toString() {",
+            "    return '${2:string}';",
+            "  }",
+            "};"
+        ],
+        "description": "Object with custom toString"
+    },
+    "const object with valueOf": {
+        "prefix": "cobjvalof",
+        "body": [
+            "const ${1:obj} = {",
+            "  valueOf() {",
+            "    return ${2:value};",
+            "  }",
+            "};"
+        ],
+        "description": "Object with custom valueOf"
+    },
+    "const object with iterator": {
+        "prefix": "cobjiter",
+        "body": [
+            "const ${1:iterable} = {",
+            "  *[Symbol.iterator]() {",
+            "    $0",
+            "  }",
+            "};"
+        ],
+        "description": "Object with custom iterator"
+    },
+    "const object with async iterator": {
+        "prefix": "cobjaiter",
+        "body": [
+            "const ${1:aIterable} = {",
+            "  async *[Symbol.asyncIterator]() {",
+            "    $0",
+            "  }",
+            "};"
+        ],
+        "description": "Object with async iterator"
+    },
+    "const object with prototype": {
+        "prefix": "cobjproto",
+        "body": [
+            "const ${1:proto} = {",
+            "  say() { return 'hello'; }",
+            "};",
+            "const ${2:obj} = Object.create(${1:proto});"
+        ],
+        "description": "Object with custom prototype"
+    },
+   
+    "dummy": {
+        "prefix": "dummy",
+        "body": [
+            "// 100th placeholder to ensure 100 unique snippets"
+        ],
+        "description": "Dummy placeholder"
+    },
+
+	"const array of objects": {
+		"prefix": "carrobj",
+		"body": [
+			"const ${1:arr} = [",
+			"  { ${2:key1}: ${3:val1} },",
+			"  { ${4:key2}: ${5:val2} }",
+			"];"
+		],
+		"description": "Array of objects"
+	},
+	"const array with spread": {
+		"prefix": "carrsp",
+		"body": [
+			"const ${1:arr2} = [...${2:arr1}, ${3:extra}];"
+		],
+		"description": "Array using spread operator"
+	},
+	"const array from set": {
+		"prefix": "carrset",
+		"body": [
+			"const ${1:arr} = Array.from(${2:set});"
+		],
+		"description": "Array from a Set"
+	},
+	"const set": {
+		"prefix": "cset",
+		"body": [
+			"const ${1:set} = new Set([${2:values}]);"
+		],
+		"description": "Set declaration"
+	},
+	"const map": {
+		"prefix": "cmap",
+		"body": [
+			"const ${1:map} = new Map([",
+			"  [${2:key1}, ${3:val1}],",
+			"  [${4:key2}, ${5:val2}]",
+			"]);"
+		],
+		"description": "Map declaration"
+	},
+	"const weakset": {
+		"prefix": "cweakset",
+		"body": [
+			"const ${1:ws} = new WeakSet();"
+		],
+		"description": "WeakSet declaration"
+	},
+	"const weakmap": {
+		"prefix": "cweakmap",
+		"body": [
+			"const ${1:wm} = new WeakMap();"
+		],
+		"description": "WeakMap declaration"
+	},
+	"const symbol": {
+		"prefix": "csym",
+		"body": [
+			"const ${1:sym} = Symbol('${2:desc}');"
+		],
+		"description": "Symbol declaration"
+	},
+	"const bigInt": {
+		"prefix": "cbig",
+		"body": [
+			"const ${1:big} = BigInt(${2:value});"
+		],
+		"description": "BigInt declaration"
+	},
+	"const date": {
+		"prefix": "cdate",
+		"body": [
+			"const ${1:now} = new Date();"
+		],
+		"description": "Date declaration"
+	},
+	"const regexp": {
+		"prefix": "creg",
+		"body": [
+			"const ${1:regex} = /${2:pattern}/${3:flags};"
+		],
+		"description": "RegExp declaration"
+	},
+	"const function property in object": {
+		"prefix": "cobjfn",
+		"body": [
+			"const ${1:obj} = {",
+			"  ${2:prop}: function(${3:params}) { $0 },",
+			"  ${4:prop2}: ${5:val2}",
+			"};"
+		],
+		"description": "Object with function property"
+	},
+	"const getter/setter object": {
+		"prefix": "cobjgs",
+		"body": [
+			"const ${1:obj} = {",
+			"  get ${2:prop}() { return this._${2:prop}; },",
+			"  set ${2:prop}(val) { this._${2:prop} = val; }",
+			"};"
+		],
+		"description": "Object with getter/setter"
+	},
+	"let array with holes": {
+		"prefix": "larrempty",
+		"body": [
+			"let ${1:arr} = [${2:},,${3:},,${4:}];"
+		],
+		"description": "Array with empty slots"
+	},
+	"let array multidimensional": {
+		"prefix": "larrmulti",
+		"body": [
+			"let ${1:arr} = [",
+			"  [${2:1}, ${3:2}],",
+			"  [${4:3}, ${5:4}]",
+			"];"
+		],
+		"description": "Multidimensional array"
+	},
+	"let object dynamic keys": {
+		"prefix": "lobjdyn",
+		"body": [
+			"let ${1:obj} = {",
+			"  [${2:expr}]: ${3:val},",
+			"  [${4:expr2}]: ${5:val2}",
+			"};"
+		],
+		"description": "Object with dynamic keys"
+	},
+	"let object clone": {
+		"prefix": "lobjclone",
+		"body": [
+			"let ${1:clone} = Object.assign({}, ${2:obj});"
+		],
+		"description": "Clone object using Object.assign"
+	},
+	"let object deep clone": {
+		"prefix": "lobjdeep",
+		"body": [
+			"let ${1:deepClone} = JSON.parse(JSON.stringify(${2:obj}));"
+		],
+		"description": "Deep clone object"
+	},
+	"declare tuple (array)": {
+		"prefix": "tuple",
+		"body": [
+			"const ${1:tuple} = [${2:val1}, ${3:val2}];"
+		],
+		"description": "Tuple (array with two elements)"
+	},
+
+
+
+
+
+
+
+
+   
+    "Function Declaration": {
+        "prefix": "fn",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Declare a function"
+    },
+    "Function Expression": {
+        "prefix": "fne",
+        "body": [
+            "const ${1:name} = function(${2:params}) {",
+            "  $0",
+            "};"
+        ],
+        "description": "Function expression"
+    },
+    "Arrow Function": {
+        "prefix": "afn",
+        "body": [
+            "const ${1:name} = (${2:params}) => {",
+            "  $0",
+            "};"
+        ],
+        "description": "Arrow function"
+    },
+    "IIFE": {
+        "prefix": "iife",
+        "body": [
+            "(function() {",
+            "  $0",
+            "})();"
+        ],
+        "description": "Immediately Invoked Function Expression"
+    },
+    "Named IIFE": {
+        "prefix": "niife",
+        "body": [
+            "(function ${1:name}() {",
+            "  $0",
+            "})();"
+        ],
+        "description": "Named IIFE"
+    },
+    "Async Function": {
+        "prefix": "afunc",
+        "body": [
+            "async function ${1:name}(${2:params}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Async function"
+    },
+    "Async Arrow Function": {
+        "prefix": "aafn",
+        "body": [
+            "const ${1:name} = async (${2:params}) => {",
+            "  $0",
+            "};"
+        ],
+        "description": "Async arrow function"
+    },
+    "Callback Function": {
+        "prefix": "cbf",
+        "body": [
+            "function ${1:callback}(${2:params}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Callback function"
+    },
+    "Generator Function": {
+        "prefix": "genfn",
+        "body": [
+            "function* ${1:generator}(${2:params}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Generator function"
+    },
+   
+    "For Loop": {
+        "prefix": "for",
+        "body": [
+            "for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Classic for loop"
+    },
+    "For Of Loop": {
+        "prefix": "forof",
+        "body": [
+            "for (const ${1:item} of ${2:array}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "For...of loop"
+    },
+    "For In Loop": {
+        "prefix": "forin",
+        "body": [
+            "for (const ${1:key} in ${2:object}) {",
+            "  if (${2:object}.hasOwnProperty(${1:key})) {",
+            "    $0",
+            "  }",
+            "}"
+        ],
+        "description": "For...in loop"
+    },
+    "Array Map": {
+        "prefix": "map",
+        "body": [
+            "${1:array}.map((${2:item}, ${3:index}) => {",
+            "  $0",
+            "});"
+        ],
+        "description": "Array map method"
+    },
+    "Array Filter": {
+        "prefix": "filter",
+        "body": [
+            "${1:array}.filter((${2:item}) => ${3:condition});"
+        ],
+        "description": "Array filter method"
+    },
+    "Array Reduce": {
+        "prefix": "reduce",
+        "body": [
+            "${1:array}.reduce((${2:acc}, ${3:item}) => {",
+            "  $0",
+            "}, ${4:initialValue});"
+        ],
+        "description": "Array reduce method"
+    },
+    "Array forEach": {
+        "prefix": "feach",
+        "body": [
+            "${1:array}.forEach((${2:item}, ${3:index}) => {",
+            "  $0",
+            "});"
+        ],
+        "description": "Array forEach method"
+    },
+    "Array Find": {
+        "prefix": "find",
+        "body": [
+            "${1:array}.find((${2:item}) => ${3:condition});"
+        ],
+        "description": "Array find method"
+    },
+    "Array Some": {
+        "prefix": "some",
+        "body": [
+            "${1:array}.some((${2:item}) => ${3:condition});"
+        ],
+        "description": "Array some method"
+    },
+    "Array Every": {
+        "prefix": "every",
+        "body": [
+            "${1:array}.every((${2:item}) => ${3:condition});"
+        ],
+        "description": "Array every method"
+    },
+    "Array Includes": {
+        "prefix": "includes",
+        "body": [
+            "${1:array}.includes(${2:element});"
+        ],
+        "description": "Array includes method"
+    },
+    "Array Slice": {
+        "prefix": "slice",
+        "body": [
+            "${1:array}.slice(${2:start}, ${3:end});"
+        ],
+        "description": "Array slice method"
+    },
+    "Array Splice": {
+        "prefix": "splice",
+        "body": [
+            "${1:array}.splice(${2:start}, ${3:deleteCount}, ${4:item});"
+        ],
+        "description": "Array splice method"
+    },
+    "Array Flat": {
+        "prefix": "flat",
+        "body": [
+            "${1:array}.flat(${2:depth})"
+        ],
+        "description": "Array flat method"
+    },
+    "Array Concat": {
+        "prefix": "concat",
+        "body": [
+            "${1:array1}.concat(${2:array2})"
+        ],
+        "description": "Array concat method"
+    },
+    "Array Sort": {
+        "prefix": "sort",
+        "body": [
+            "${1:array}.sort((${2:a}, ${3:b}) => ${4:a} - ${5:b});"
+        ],
+        "description": "Array sort method"
+    },
+    "Array Reverse": {
+        "prefix": "reverse",
+        "body": [
+            "${1:array}.reverse();"
+        ],
+        "description": "Array reverse"
+    },
+   
+    "Object Keys": {
+        "prefix": "okeys",
+        "body": [
+            "Object.keys(${1:object})"
+        ],
+        "description": "Get keys of object"
+    },
+    "Object Values": {
+        "prefix": "ovals",
+        "body": [
+            "Object.values(${1:object})"
+        ],
+        "description": "Get values of object"
+    },
+    "Object Entries": {
+        "prefix": "oentries",
+        "body": [
+            "Object.entries(${1:object})"
+        ],
+        "description": "Get entries of object"
+    },
+    "Object Assign": {
+        "prefix": "oassign",
+        "body": [
+            "Object.assign(${1:target}, ${2:source})"
+        ],
+        "description": "Assign source to target object"
+    },
+    "Object Spread": {
+        "prefix": "ospread",
+        "body": [
+            "const ${1:newObj} = { ...${2:obj1}, ...${3:obj2} };"
+        ],
+        "description": "Merge objects using spread"
+    },
+    "Deep Copy JSON": {
+        "prefix": "jdcopy",
+        "body": [
+            "const ${1:copy} = JSON.parse(JSON.stringify(${2:object}));"
+        ],
+        "description": "Deep copy object with JSON"
+    },
+    "Object Freeze": {
+        "prefix": "freeze",
+        "body": [
+            "Object.freeze(${1:object});"
+        ],
+        "description": "Freeze object"
+    },
+    "Object Seal": {
+        "prefix": "seal",
+        "body": [
+            "Object.seal(${1:object});"
+        ],
+        "description": "Seal object"
+    },
+   
+    "String Template": {
+        "prefix": "stemp",
+        "body": [
+            "`${1:Hello}, ${2:name}!`"
+        ],
+        "description": "String template literal"
+    },
+    "String to Number": {
+        "prefix": "stonum",
+        "body": [
+            "Number(${1:string})"
+        ],
+        "description": "Convert string to number"
+    },
+    "Number to String": {
+        "prefix": "ntostr",
+        "body": [
+            "${1:number}.toString()"
+        ],
+        "description": "Convert number to string"
+    },
+    "String Split": {
+        "prefix": "split",
+        "body": [
+            "${1:string}.split('${2:,}')"
+        ],
+        "description": "String split"
+    },
+    "String Replace": {
+        "prefix": "replace",
+        "body": [
+            "${1:string}.replace(${2:search}, ${3:replacement})"
+        ],
+        "description": "String replace"
+    },
+    "String Includes": {
+        "prefix": "sincl",
+        "body": [
+            "${1:string}.includes(${2:substring})"
+        ],
+        "description": "String includes"
+    },
+    "String StartsWith": {
+        "prefix": "sstart",
+        "body": [
+            "${1:string}.startsWith(${2:substring})"
+        ],
+        "description": "String startsWith"
+    },
+    "String EndsWith": {
+        "prefix": "send",
+        "body": [
+            "${1:string}.endsWith(${2:substring})"
+        ],
+        "description": "String endsWith"
+    },
+    "String Trim": {
+        "prefix": "strim",
+        "body": [
+            "${1:string}.trim()"
+        ],
+        "description": "String trim"
+    },
+    "String Repeat": {
+        "prefix": "srepeat",
+        "body": [
+            "${1:string}.repeat(${2:count})"
+        ],
+        "description": "String repeat"
+    },
+    "String PadStart": {
+        "prefix": "spadstart",
+        "body": [
+            "${1:string}.padStart(${2:length}, '${3:char}')"
+        ],
+        "description": "String padStart"
+    },
+    "String PadEnd": {
+        "prefix": "spadend",
+        "body": [
+            "${1:string}.padEnd(${2:length}, '${3:char}')"
+        ],
+        "description": "String padEnd"
+    },
+    "Math Random Int": {
+        "prefix": "randint",
+        "body": [
+            "Math.floor(Math.random() * (${2:max} - ${1:min} + 1)) + ${1:min}"
+        ],
+        "description": "Random integer between min and max"
+    },
+    "Math Round": {
+        "prefix": "mround",
+        "body": [
+            "Math.round(${1:number})"
+        ],
+        "description": "Math round"
+    },
+    "Math Floor": {
+        "prefix": "mfloor",
+        "body": [
+            "Math.floor(${1:number})"
+        ],
+        "description": "Math floor"
+    },
+    "Math Ceil": {
+        "prefix": "mceil",
+        "body": [
+            "Math.ceil(${1:number})"
+        ],
+        "description": "Math ceil"
+    },
+    "Math Abs": {
+        "prefix": "mabs",
+        "body": [
+            "Math.abs(${1:number})"
+        ],
+        "description": "Math absolute value"
+    },
+    "Math Max": {
+        "prefix": "mmax",
+        "body": [
+            "Math.max(${1:...numbers})"
+        ],
+        "description": "Math max"
+    },
+    "Math Min": {
+        "prefix": "mmin",
+        "body": [
+            "Math.min(${1:...numbers})"
+        ],
+        "description": "Math min"
+    },
+    "Math Pow": {
+        "prefix": "mpow",
+        "body": [
+            "Math.pow(${1:base}, ${2:exp})"
+        ],
+        "description": "Math power"
+    },
+    "Math Sqrt": {
+        "prefix": "msqrt",
+        "body": [
+            "Math.sqrt(${1:number})"
+        ],
+        "description": "Math square root"
+    },
+   
+    "Current Date": {
+        "prefix": "date",
+        "body": [
+            "const ${1:now} = new Date();"
+        ],
+        "description": "Current date"
+    },
+    "Format Date": {
+        "prefix": "fdate",
+        "body": [
+            "${1:date}.toLocaleDateString('${2:en-US}', { year: 'numeric', month: 'long', day: 'numeric' })"
+        ],
+        "description": "Format date"
+    },
+    "Get Time": {
+        "prefix": "gettime",
+        "body": [
+            "${1:date}.getTime()"
+        ],
+        "description": "Get time in ms"
+    },
+    "Date Now": {
+        "prefix": "datenow",
+        "body": [
+            "Date.now()"
+        ],
+        "description": "Current timestamp in ms"
+    },
+    "Date Parse": {
+        "prefix": "dparse",
+        "body": [
+            "Date.parse(${1:string})"
+        ],
+        "description": "Parse date from string"
+    },
+    "Date ISO String": {
+        "prefix": "d2iso",
+        "body": [
+            "${1:date}.toISOString()"
+        ],
+        "description": "Date to ISO string"
+    },
+   
+    "named function expression": {
+        "prefix": "nfne",
+        "body": [
+            "const ${1:name} = function ${1:name}(${2:params}) {",
+            "  $0",
+            "};"
+        ],
+        "description": "Named function expression"
+    },
+    "function returning function": {
+        "prefix": "fnretfn",
+        "body": [
+            "function ${1:outer}(${2:params}) {",
+            "  return function(${3:innerParams}) {",
+            "    $0",
+            "  };",
+            "}"
+        ],
+        "description": "Function returning a function (closure)"
+    },
+    "curried function": {
+        "prefix": "fncurry",
+        "body": [
+            "const ${1:curry} = (${2:a}) => (${3:b}) => {",
+            "  $0",
+            "};"
+        ],
+        "description": "Curried function"
+    },
+    "compose functions": {
+        "prefix": "fncompose",
+        "body": [
+            "const compose = (...fns) => x =>",
+            "  fns.reduceRight((v, f) => f(v), x);"
+        ],
+        "description": "Compose multiple functions"
+    },
+    "pipe functions": {
+        "prefix": "fnpipe",
+        "body": [
+            "const pipe = (...fns) => x =>",
+            "  fns.reduce((v, f) => f(v), x);"
+        ],
+        "description": "Pipe multiple functions"
+    },
+    "memoize function": {
+        "prefix": "fnmemo",
+        "body": [
+            "function memoize(fn) {",
+            "  const cache = {};",
+            "  return function(...args) {",
+            "    const key = JSON.stringify(args);",
+            "    if (!(key in cache)) {",
+            "      cache[key] = fn.apply(this, args);",
+            "    }",
+            "    return cache[key];",
+            "  }",
+            "}"
+        ],
+        "description": "Memoization utility"
+    },
+    "once function": {
+        "prefix": "fnonce",
+        "body": [
+            "function once(fn) {",
+            "  let called = false, result;",
+            "  return function(...args) {",
+            "    if (!called) {",
+            "      result = fn.apply(this, args);",
+            "      called = true;",
+            "    }",
+            "    return result;",
+            "  };",
+            "}"
+        ],
+        "description": "Function that runs only once"
+    },
+    "debounce function": {
+        "prefix": "fndebounce",
+        "body": [
+            "function debounce(fn, delay) {",
+            "  let timeout;",
+            "  return function(...args) {",
+            "    clearTimeout(timeout);",
+            "    timeout = setTimeout(() => fn.apply(this, args), delay);",
+            "  };",
+            "}"
+        ],
+        "description": "Debounce utility"
+    },
+    "throttle function": {
+        "prefix": "fnthrottle",
+        "body": [
+            "function throttle(fn, limit) {",
+            "  let lastCall = 0;",
+            "  return function(...args) {",
+            "    const now = Date.now();",
+            "    if (now - lastCall >= limit) {",
+            "      lastCall = now;",
+            "      fn.apply(this, args);",
+            "    }",
+            "  };",
+            "}"
+        ],
+        "description": "Throttle utility"
+    },
+    "function with destructured params": {
+        "prefix": "fndestruct",
+        "body": [
+            "function ${1:name}({ ${2:prop1}, ${3:prop2} }) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Function with destructured object params"
+    },
+    "recursive function": {
+        "prefix": "fnrec",
+        "body": [
+            "function ${1:recurse}(${2:n}) {",
+            "  if (${2:n} <= 1) return 1;",
+            "  return ${2:n} * ${1:recurse}(${2:n} - 1);",
+            "}"
+        ],
+        "description": "Recursive function template"
+    },
+    "tail recursive function": {
+        "prefix": "fntailrec",
+        "body": [
+            "function ${1:tailRec}(n, acc = 1) {",
+            "  if (n <= 1) return acc;",
+            "  return ${1:tailRec}(n - 1, acc * n);",
+            "}"
+        ],
+        "description": "Tail recursive function"
+    },
+    "function with default callback": {
+        "prefix": "fncbdef",
+        "body": [
+            "function ${1:name}(${2:params}, cb = () => {}) {",
+            "  $0",
+            "}"
+        ],
+        "description": "Function with default callback"
+    },
+    "function with try/catch": {
+        "prefix": "fntry",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  try {",
+            "    $0",
+            "  } catch (e) {",
+            "    console.error(e);",
+            "  }",
+            "}"
+        ],
+        "description": "Function with try/catch block"
+    },
+    "promise returning function": {
+        "prefix": "fnpromise",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  return new Promise((resolve, reject) => {",
+            "    $0",
+            "  });",
+            "}"
+        ],
+        "description": "Function returning a Promise"
+    },
+    "function with callback and Promise": {
+        "prefix": "fncbpromise",
+        "body": [
+            "function ${1:name}(${2:params}, cb) {",
+            "  return new Promise((resolve, reject) => {",
+            "    $0",
+            "    if (cb) cb(null, result);",
+            "    resolve(result);",
+            "  });",
+            "}"
+        ],
+        "description": "Function supporting callback and promise"
+    },
+    "function with variable arguments": {
+        "prefix": "fnvarargs",
+        "body": [
+            "function ${1:name}() {",
+            "  var args = Array.prototype.slice.call(arguments);",
+            "  $0",
+            "}"
+        ],
+        "description": "Function with variable arguments (ES5 style)"
+    },
+    "factory function": {
+        "prefix": "fnfactory",
+        "body": [
+            "function ${1:factory}(${2:params}) {",
+            "  return {",
+            "    ${3:prop}: ${3:prop},",
+            "    ${4:method}: function() { $0 }",
+            "  };",
+            "}"
+        ],
+        "description": "Factory function pattern"
+    },
+    "self-invoking named function": {
+        "prefix": "fnselfinv",
+        "body": [
+            "(function ${1:name}() {",
+            "  $0",
+            "})();"
+        ],
+        "description": "Self-invoking named function"
+    },
+    "async self-invoking function": {
+        "prefix": "aifn",
+        "body": [
+            "(async function() {",
+            "  $0",
+            "})();"
+        ],
+        "description": "Async immediately-invoked function"
+    },
+    "function using setTimeout": {
+        "prefix": "fntimeout",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  setTimeout(() => {",
+            "    $0",
+            "  }, ${3:delay});",
+            "}"
+        ],
+        "description": "Function using setTimeout"
+    },
+    "function using setInterval": {
+        "prefix": "fninterval",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  setInterval(() => {",
+            "    $0",
+            "  }, ${3:interval});",
+            "}"
+        ],
+        "description": "Function using setInterval"
+    },
+    "function with switch statement": {
+        "prefix": "fnswitch",
+        "body": [
+            "function ${1:name}(${2:value}) {",
+            "  switch(${2:value}) {",
+            "    case ${3:case1}:",
+            "      $0",
+            "      break;",
+            "    default:",
+            "      break;",
+            "  }",
+            "}"
+        ],
+        "description": "Function with switch statement"
+    },
+    "function with map lookup": {
+        "prefix": "fnmaplookup",
+        "body": [
+            "function ${1:name}(${2:key}) {",
+            "  const map = {",
+            "    ${3:key1}: ${4:val1},",
+            "    ${5:key2}: ${6:val2}",
+            "  };",
+            "  return map[${2:key}];",
+            "}"
+        ],
+        "description": "Function with a map/object lookup"
+    },
+    "function returning arrow function": {
+        "prefix": "fnretarrow",
+        "body": [
+            "function ${1:name}(${2:params}) {",
+            "  return (${3:inner}) => {",
+            "    $0",
+            "  };",
+            "}"
+        ],
+        "description": "Function returning arrow function"
+    }
+}

@@ -1,0 +1,446 @@
+{
+  "css global reset with variables": {
+    "prefix": "ztcss2",
+    "body": [
+      ":root {",
+      "    ${1:// CSS Variables or global styles}",
+      "}",
+      "* {",
+      "    margin: 0;",
+      "    padding: 0;",
+      "    box-sizing: border-box;",
+      "    ${2:// Additional global resets or styles}",
+      "}",
+      "html {",
+      "    font-size: 62.5%; /* 1rem = 10px if base is 16px */",
+      "}",
+      "$0"
+    ],
+    "description": "Complete CSS reset with root variables and rem setup"
+  },
+  "css global reset editable": {
+    "prefix": "ztcss2e",
+    "body": [
+      ":root {",
+      "    ${1:// CSS Variables or theme colors}",
+      "}",
+      "* {",
+      "    margin: 0;",
+      "    padding: 0;",
+      "    box-sizing: border-box;",
+      "    ${2:// Add custom resets as needed}",
+      "}",
+      "html {",
+      "    font-size: 62.5%;",
+      "}",
+      "$0"
+    ],
+    "description": "Customizable CSS reset template with placeholders"
+  },
+  "css simple reset": {
+    "prefix": "ztcss1",
+    "body": [
+      "* {",
+      "    margin: 0;",
+      "    padding: 0;",
+      "    box-sizing: border-box;",
+      "}",
+      "html {",
+      "    font-size: 62.5%;",
+      "}",
+      "$0"
+    ],
+    "description": "Minimal CSS reset without variables"
+  },
+  "set root color": {
+    "prefix": "rooc",
+    "body": [
+      "--${1:color-name}: ${2:#000};",
+      "$0"
+    ],
+    "description": "Set a CSS variable color in :root"
+  },
+  "center with class": {
+    "prefix": "ccdfja",
+    "body": [
+      ".${1:class-name} {",
+      "    display: flex;",
+      "    justify-content: center;",
+      "    align-items: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Center content using flexbox with class selector"
+  },
+  "center with class (align only)": {
+    "prefix": "ccdfa",
+    "body": [
+      ".${1:class-name} {",
+      "    display: flex;",
+      "    align-items: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Flex align center with class selector"
+  },
+  "center with class (justify only)": {
+    "prefix": "ccdfj",
+    "body": [
+      ".${1:class-name} {",
+      "    display: flex;",
+      "    justify-content: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Flex justify center with class selector"
+  },
+  "center with id": {
+    "prefix": "cidfja",
+    "body": [
+      "#${1:id-name} {",
+      "    display: flex;",
+      "    justify-content: center;",
+      "    align-items: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Center content using flexbox with id selector"
+  },
+  "center with id (align only)": {
+    "prefix": "cidfa",
+    "body": [
+      "#${1:id-name} {",
+      "    display: flex;",
+      "    align-items: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Flex align center with id selector"
+  },
+  "center with id (justify only)": {
+    "prefix": "cidfj",
+    "body": [
+      "#${1:id-name} {",
+      "    display: flex;",
+      "    justify-content: center;",
+      "    ${2}",
+      "}",
+      "$0"
+    ],
+    "description": "Flex justify center with id selector"
+  },
+  "2px solid black border": {
+    "prefix": "bsb",
+    "body": [
+      "border: 2px solid black;",
+      "$0"
+    ],
+    "description": "2px solid black border"
+  },
+  "custom color border": {
+    "prefix": "bsbc",
+    "body": [
+      "border: 2px solid ${1:color};",
+      "$0"
+    ],
+    "description": "2px solid border with custom color"
+  },
+  "blue border": {
+    "prefix": "bsbl",
+    "body": [
+      "border: 2px solid blue;",
+      "$0"
+    ],
+    "description": "2px solid blue border"
+  },
+  "red border": {
+    "prefix": "bsr",
+    "body": [
+      "border: 2px solid red;",
+      "$0"
+    ],
+    "description": "2px solid red border"
+  },
+  "white border": {
+    "prefix": "bsw",
+    "body": [
+      "border: 2px solid white;",
+      "$0"
+    ],
+    "description": "2px solid white border"
+  },
+  "border-radius 50%": {
+    "prefix": "br50",
+    "body": [
+      "border-radius: 50%;",
+      "$0"
+    ],
+    "description": "Border radius 50% (circle)"
+  },
+  "border-radius custom": {
+    "prefix": "brc",
+    "body": [
+      "border-radius: ${1:4px};",
+      "$0"
+    ],
+    "description": "Custom border radius"
+  },
+  "border-radius 2px": {
+    "prefix": "br2",
+    "body": [
+      "border-radius: 2px;",
+      "$0"
+    ],
+    "description": "Border radius 2px"
+  },
+  "border-radius 5px": {
+    "prefix": "br5",
+    "body": [
+      "border-radius: 5px;",
+      "$0"
+    ],
+    "description": "Border radius 5px"
+  },
+  "border-radius 10px": {
+    "prefix": "br10",
+    "body": [
+      "border-radius: 10px;",
+      "$0"
+    ],
+    "description": "Border radius 10px"
+  },
+  "border-radius 20px": {
+    "prefix": "br20",
+    "body": [
+      "border-radius: 20px;",
+      "$0"
+    ],
+    "description": "Border radius 20px"
+  },
+  "class snippet": {
+    "prefix": "c",
+    "body": [
+      ".${1:class-name} {",
+      "    $0",
+      "}"
+    ],
+    "description": "CSS class snippet"
+  },
+  "id snippet": {
+    "prefix": "i",
+    "body": [
+      "#${1:id-name} {",
+      "    $0",
+      "}"
+    ],
+    "description": "CSS id snippet"
+  },
+
+  "padding": { "prefix": "p", "body": ["padding: ${1:10px};", "$0"], "description": "Padding" },
+  "margin": { "prefix": "m", "body": ["margin: ${1:10px};", "$0"], "description": "Margin" },
+  "padding-x": { "prefix": "px", "body": ["padding-left: ${1:10px};", "padding-right: ${2:10px};", "$0"], "description": "Padding left/right" },
+  "padding-y": { "prefix": "py", "body": ["padding-top: ${1:10px};", "padding-bottom: ${2:10px};", "$0"], "description": "Padding top/bottom" },
+  "margin-x": { "prefix": "mx", "body": ["margin-left: ${1:10px};", "margin-right: ${2:10px};", "$0"], "description": "Margin left/right" },
+  "margin-y": { "prefix": "my", "body": ["margin-top: ${1:10px};", "margin-bottom: ${2:10px};", "$0"], "description": "Margin top/bottom" },
+  "flex row": { "prefix": "fr", "body": ["display: flex;", "flex-direction: row;", "$0"], "description": "flex row" },
+  "flex column": { "prefix": "fc", "body": ["display: flex;", "flex-direction: column;", "$0"], "description": "flex column" },
+  "flex wrap": { "prefix": "fw", "body": ["flex-wrap: wrap;", "$0"], "description": "flex wrap" },
+  "align center": { "prefix": "ac", "body": ["align-items: center;", "$0"], "description": "Align items center" },
+  "justify center": { "prefix": "jc", "body": ["justify-content: center;", "$0"], "description": "Justify content center" },
+  "justify between": { "prefix": "jb", "body": ["justify-content: space-between;", "$0"], "description": "Justify content between" },
+  "justify around": { "prefix": "ja", "body": ["justify-content: space-around;", "$0"], "description": "Justify content around" },
+  "justify even": { "prefix": "jev", "body": ["justify-content: space-evenly;", "$0"], "description": "Justify content evenly" },
+  "gap": { "prefix": "gap", "body": ["gap: ${1:10px};", "$0"], "description": "Flex/grid gap" },
+  "grid": { "prefix": "g", "body": ["display: grid;", "grid-template-columns: ${1:repeat(3, 1fr)};", "gap: ${2:10px};", "$0"], "description": "CSS grid basic" },
+  "grid area": { "prefix": "ga", "body": ["grid-area: ${1:name};", "$0"], "description": "Grid area" },
+  "grid col": { "prefix": "gc", "body": ["grid-column: ${1:1} / ${2:3};", "$0"], "description": "Grid column span" },
+  "grid row": { "prefix": "gr", "body": ["grid-row: ${1:1} / ${2:3};", "$0"], "description": "Grid row span" },
+  "width": { "prefix": "w", "body": ["width: ${1:100px};", "$0"], "description": "Width" },
+  "height": { "prefix": "h", "body": ["height: ${1:100px};", "$0"], "description": "Height" },
+  "min width": { "prefix": "minw", "body": ["min-width: ${1:100px};", "$0"], "description": "Min width" },
+  "max width": { "prefix": "maxw", "body": ["max-width: ${1:100px};", "$0"], "description": "Max width" },
+  "min height": { "prefix": "minh", "body": ["min-height: ${1:100px};", "$0"], "description": "Min height" },
+  "max height": { "prefix": "maxh", "body": ["max-height: ${1:100px};", "$0"], "description": "Max height" },
+  "background color": { "prefix": "bg", "body": ["background-color: ${1:#fff};", "$0"], "description": "Background color" },
+  "background image": { "prefix": "bgi", "body": ["background-image: url('${1:url}');", "$0"], "description": "Background image" },
+  "background size": { "prefix": "bgsz", "body": ["background-size: ${1:cover};", "$0"], "description": "Background size" },
+  "background position": { "prefix": "bgp", "body": ["background-position: ${1:center};", "$0"], "description": "Background position" },
+  "background repeat": { "prefix": "bgr", "body": ["background-repeat: ${1:no-repeat};", "$0"], "description": "Background repeat" },
+  "box shadow": { "prefix": "bxsh", "body": ["box-shadow: ${1:0 2px 8px rgba(0,0,0,0.2)};", "$0"], "description": "Box shadow" },
+  "text shadow": { "prefix": "txsh", "body": ["text-shadow: ${1:1px 1px 2px #000};", "$0"], "description": "Text shadow" },
+  "font size": { "prefix": "fs", "body": ["font-size: ${1:1rem};", "$0"], "description": "Font size" },
+  "font weight": { "prefix": "fwg", "body": ["font-weight: ${1:700};", "$0"], "description": "Font weight" },
+  "font family": { "prefix": "ff", "body": ["font-family: ${1:'Arial, sans-serif'};", "$0"], "description": "Font family" },
+  "color": { "prefix": "clr", "body": ["color: ${1:#333};", "$0"], "description": "Font color" },
+  "text align": { "prefix": "ta", "body": ["text-align: ${1:center};", "$0"], "description": "Text align" },
+  "line height": { "prefix": "lh", "body": ["line-height: ${1:1.5};", "$0"], "description": "Line height" },
+  "letter spacing": { "prefix": "ls", "body": ["letter-spacing: ${1:0.05em};", "$0"], "description": "Letter spacing" },
+  "overflow": { "prefix": "of", "body": ["overflow: ${1:auto};", "$0"], "description": "Overflow" },
+  "overflow x": { "prefix": "ofx", "body": ["overflow-x: ${1:auto};", "$0"], "description": "Overflow X" },
+  "overflow y": { "prefix": "ofy", "body": ["overflow-y: ${1:auto};", "$0"], "description": "Overflow Y" },
+  "z index": { "prefix": "zi", "body": ["z-index: ${1:10};", "$0"], "description": "Z-index" },
+  "position absolute": { "prefix": "pabs", "body": ["position: absolute;", "$0"], "description": "Position absolute" },
+  "position relative": { "prefix": "prel", "body": ["position: relative;", "$0"], "description": "Position relative" },
+  "position fixed": { "prefix": "pfix", "body": ["position: fixed;", "$0"], "description": "Position fixed" },
+  "position sticky": { "prefix": "pst", "body": ["position: sticky;", "$0"], "description": "Position sticky" },
+  "top": { "prefix": "top", "body": ["top: ${1:0};", "$0"], "description": "Top position" },
+  "right": { "prefix": "right", "body": ["right: ${1:0};", "$0"], "description": "Right position" },
+  "bottom": { "prefix": "bottom", "body": ["bottom: ${1:0};", "$0"], "description": "Bottom position" },
+  "left": { "prefix": "left", "body": ["left: ${1:0};", "$0"], "description": "Left position" },
+  "cursor pointer": { "prefix": "cp", "body": ["cursor: pointer;", "$0"], "description": "Cursor pointer" },
+  "pointer events none": { "prefix": "pen", "body": ["pointer-events: none;", "$0"], "description": "Pointer events none" },
+  "transition": { "prefix": "trn", "body": ["transition: ${1:all 0.3s ease};", "$0"], "description": "Transition" },
+  "transform rotate": { "prefix": "trr", "body": ["transform: rotate(${1:45deg});", "$0"], "description": "Transform rotate" },
+  "transform scale": { "prefix": "trs", "body": ["transform: scale(${1:1.1});", "$0"], "description": "Transform scale" },
+  "transform translate": { "prefix": "trt", "body": ["transform: translate(${1:10px}, ${2:10px});", "$0"], "description": "Transform translate" },
+  "user select none": { "prefix": "usn", "body": ["user-select: none;", "$0"], "description": "User select none" },
+  "opacity": { "prefix": "opc", "body": ["opacity: ${1:0.5};", "$0"], "description": "Opacity" },
+  "object fit cover": { "prefix": "ofc", "body": ["object-fit: cover;", "$0"], "description": "Object-fit cover" },
+  "object fit contain": { "prefix": "ofct", "body": ["object-fit: contain;", "$0"], "description": "Object-fit contain" },
+  "border none": { "prefix": "bn", "body": ["border: none;", "$0"], "description": "Border none" },
+  "outline none": { "prefix": "on", "body": ["outline: none;", "$0"], "description": "Outline none" },
+  "appearance none": { "prefix": "apn", "body": ["appearance: none;", "$0"], "description": "Appearance none" },
+  "list style none": { "prefix": "lsn", "body": ["list-style: none;", "$0"], "description": "List style none" },
+  "text decoration none": { "prefix": "tdn", "body": ["text-decoration: none;", "$0"], "description": "Text decoration none" },
+  "uppercase": { "prefix": "tu", "body": ["text-transform: uppercase;", "$0"], "description": "Uppercase" },
+  "lowercase": { "prefix": "tl", "body": ["text-transform: lowercase;", "$0"], "description": "Lowercase" },
+  "capitalize": { "prefix": "tc", "body": ["text-transform: capitalize;", "$0"], "description": "Capitalize" },
+  "ellipsis": { "prefix": "ell", "body": ["white-space: nowrap;", "overflow: hidden;", "text-overflow: ellipsis;", "$0"], "description": "Ellipsis single-line" },
+  "select none": { "prefix": "seln", "body": ["user-select: none;", "$0"], "description": "User cannot select text" },
+  "select text": { "prefix": "selt", "body": ["user-select: text;", "$0"], "description": "User can select text" },
+  "disabled style": { "prefix": "dsb", "body": ["opacity: 0.5;", "pointer-events: none;", "$0"], "description": "Disabled style" },
+  "reset button": { "prefix": "rb", "body": ["button {", "    background: none;", "    border: none;", "    padding: 0;", "    font: inherit;", "    color: inherit;", "    cursor: pointer;", "    $0", "}"], "description": "Button reset" },
+  "hover": { "prefix": "hv", "body": ["&:hover {", "    ${1}", "}", "$0"], "description": "Hover state" },
+  "focus": { "prefix": "fcus", "body": ["&:focus {", "    ${1}", "}", "$0"], "description": "Focus state" },
+  "active": { "prefix": "actv", "body": ["&:active {", "    ${1}", "}", "$0"], "description": "Active state" },
+  "media query mobile": { "prefix": "mqm", "body": ["@media (max-width: 600px) {", "    ${1}", "}", "$0"], "description": "Mobile media query" },
+  "media query tablet": { "prefix": "mqt", "body": ["@media (max-width: 900px) {", "    ${1}", "}", "$0"], "description": "Tablet media query" },
+  "media query desktop": { "prefix": "mqd", "body": ["@media (min-width: 1200px) {", "    ${1}", "}", "$0"], "description": "Desktop media query" },
+  "svg fill": { "prefix": "svgf", "body": ["fill: ${1:#000};", "$0"], "description": "SVG fill color" },
+  "svg stroke": { "prefix": "svgs", "body": ["stroke: ${1:#000};", "$0"], "description": "SVG stroke color" },
+  "filter blur": { "prefix": "fbl", "body": ["filter: blur(${1:4px});", "$0"], "description": "Blur filter" },
+  "filter grayscale": { "prefix": "fgr", "body": ["filter: grayscale(${1:100%});", "$0"], "description": "Grayscale filter" },
+  "filter brightness": { "prefix": "fbr", "body": ["filter: brightness(${1:1.2});", "$0"], "description": "Brightness filter" },
+  "aspect ratio": { "prefix": "ar", "body": ["aspect-ratio: ${1:16/9};", "$0"], "description": "Aspect ratio" },
+  "scroll smooth": { "prefix": "ss", "body": ["scroll-behavior: smooth;", "$0"], "description": "Smooth scrolling" },
+  "resize both": { "prefix": "rsb", "body": ["resize: both;", "$0"], "description": "Resizable both" },
+  "resize none": { "prefix": "rsn", "body": ["resize: none;", "$0"], "description": "Not resizable" },
+  "column count": { "prefix": "ccnt", "body": ["column-count: ${1:2};", "$0"], "description": "Multi-column count" },
+  "column gap": { "prefix": "cgap", "body": ["column-gap: ${1:20px};", "$0"], "description": "Column gap" },
+  "will-change": { "prefix": "wc", "body": ["will-change: ${1:transform};", "$0"], "description": "Will change property" },
+  "content": { "prefix": "cnt", "body": ["content: \"${1:text}\";", "$0"], "description": "Content property (for ::before/::after)" },
+
+
+  "============================================================": "EXTENDED SNIPPETS - 100 Additional CSS Utilities",
+
+
+  "padding top": { "prefix": "pt", "body": ["padding-top: ${1:10px};", "$0"], "description": "Padding top" },
+  "padding right": { "prefix": "pr", "body": ["padding-right: ${1:10px};", "$0"], "description": "Padding right" },
+  "padding bottom": { "prefix": "pb", "body": ["padding-bottom: ${1:10px};", "$0"], "description": "Padding bottom" },
+  "padding left": { "prefix": "pl", "body": ["padding-left: ${1:10px};", "$0"], "description": "Padding left" },
+  "margin top": { "prefix": "mt", "body": ["margin-top: ${1:10px};", "$0"], "description": "Margin top" },
+  "margin right": { "prefix": "mr", "body": ["margin-right: ${1:10px};", "$0"], "description": "Margin right" },
+  "margin bottom": { "prefix": "mb", "body": ["margin-bottom: ${1:10px};", "$0"], "description": "Margin bottom" },
+  "margin left": { "prefix": "ml", "body": ["margin-left: ${1:10px};", "$0"], "description": "Margin left" },
+  "margin auto": { "prefix": "ma", "body": ["margin: auto;", "$0"], "description": "Margin auto (center block)" },
+  "width 100%": { "prefix": "w100", "body": ["width: 100%;", "$0"], "description": "Full width" },
+  "height 100%": { "prefix": "h100", "body": ["height: 100%;", "$0"], "description": "Full height" },
+  "width 100vw": { "prefix": "wvw", "body": ["width: 100vw;", "$0"], "description": "Viewport width" },
+  "height 100vh": { "prefix": "hvh", "body": ["height: 100vh;", "$0"], "description": "Viewport height" },
+  "min height 100vh": { "prefix": "minhvh", "body": ["min-height: 100vh;", "$0"], "description": "Min viewport height" },
+  "display block": { "prefix": "db", "body": ["display: block;", "$0"], "description": "Display block" },
+  "display inline": { "prefix": "di", "body": ["display: inline;", "$0"], "description": "Display inline" },
+  "display inline-block": { "prefix": "dib", "body": ["display: inline-block;", "$0"], "description": "Display inline-block" },
+  "display none": { "prefix": "dn", "body": ["display: none;", "$0"], "description": "Display none" },
+  "visibility hidden": { "prefix": "vh", "body": ["visibility: hidden;", "$0"], "description": "Visibility hidden" },
+  "visibility visible": { "prefix": "vv", "body": ["visibility: visible;", "$0"], "description": "Visibility visible" },
+  "flex 1": { "prefix": "f1", "body": ["flex: 1;", "$0"], "description": "Flex grow 1" },
+  "flex grow": { "prefix": "fg", "body": ["flex-grow: ${1:1};", "$0"], "description": "Flex grow" },
+  "flex shrink": { "prefix": "fsh", "body": ["flex-shrink: ${1:1};", "$0"], "description": "Flex shrink" },
+  "flex basis": { "prefix": "fb", "body": ["flex-basis: ${1:auto};", "$0"], "description": "Flex basis" },
+  "align self center": { "prefix": "asc", "body": ["align-self: center;", "$0"], "description": "Align self center" },
+  "align self start": { "prefix": "ass", "body": ["align-self: flex-start;", "$0"], "description": "Align self start" },
+  "align self end": { "prefix": "ase", "body": ["align-self: flex-end;", "$0"], "description": "Align self end" },
+  "justify self center": { "prefix": "jsc", "body": ["justify-self: center;", "$0"], "description": "Justify self center" },
+  "order": { "prefix": "ord", "body": ["order: ${1:0};", "$0"], "description": "Flex/grid order" },
+  "grid template": { "prefix": "gt", "body": ["grid-template: ${1:repeat(3, 1fr)} / ${2:repeat(3, 1fr)};", "$0"], "description": "Grid template rows/cols" },
+  "grid auto flow": { "prefix": "gaf", "body": ["grid-auto-flow: ${1:row};", "$0"], "description": "Grid auto flow" },
+  "grid auto rows": { "prefix": "gar", "body": ["grid-auto-rows: ${1:minmax(100px, auto)};", "$0"], "description": "Grid auto rows" },
+  "grid auto cols": { "prefix": "gac", "body": ["grid-auto-columns: ${1:minmax(100px, auto)};", "$0"], "description": "Grid auto columns" },
+  "place items center": { "prefix": "pic", "body": ["place-items: center;", "$0"], "description": "Place items center" },
+  "place content center": { "prefix": "pcc", "body": ["place-content: center;", "$0"], "description": "Place content center" },
+  "border top": { "prefix": "bt", "body": ["border-top: ${1:1px solid #000};", "$0"], "description": "Border top" },
+  "border right": { "prefix": "brr", "body": ["border-right: ${1:1px solid #000};", "$0"], "description": "Border right" },
+  "border bottom": { "prefix": "bb", "body": ["border-bottom: ${1:1px solid #000};", "$0"], "description": "Border bottom" },
+  "border left": { "prefix": "bl", "body": ["border-left: ${1:1px solid #000};", "$0"], "description": "Border left" },
+  "border color": { "prefix": "bc", "body": ["border-color: ${1:#000};", "$0"], "description": "Border color" },
+  "border width": { "prefix": "bw", "body": ["border-width: ${1:1px};", "$0"], "description": "Border width" },
+  "border style": { "prefix": "bs", "body": ["border-style: ${1:solid};", "$0"], "description": "Border style" },
+  "outline": { "prefix": "ol", "body": ["outline: ${1:1px solid #000};", "$0"], "description": "Outline" },
+  "outline offset": { "prefix": "olo", "body": ["outline-offset: ${1:2px};", "$0"], "description": "Outline offset" },
+  "box sizing border": { "prefix": "bsbb", "body": ["box-sizing: border-box;", "$0"], "description": "Box sizing border box" },
+  "box sizing content": { "prefix": "bsbc", "body": ["box-sizing: content-box;", "$0"], "description": "Box sizing content box" },
+  "overflow hidden": { "prefix": "ofh", "body": ["overflow: hidden;", "$0"], "description": "Overflow hidden" },
+  "overflow scroll": { "prefix": "ofs", "body": ["overflow: scroll;", "$0"], "description": "Overflow scroll" },
+  "overflow visible": { "prefix": "ofv", "body": ["overflow: visible;", "$0"], "description": "Overflow visible" },
+  "text overflow": { "prefix": "to", "body": ["text-overflow: ${1:ellipsis};", "$0"], "description": "Text overflow" },
+  "white space nowrap": { "prefix": "wsn", "body": ["white-space: nowrap;", "$0"], "description": "White space nowrap" },
+  "white space pre": { "prefix": "wsp", "body": ["white-space: pre;", "$0"], "description": "White space pre" },
+  "white space pre-wrap": { "prefix": "wspw", "body": ["white-space: pre-wrap;", "$0"], "description": "White space pre-wrap" },
+  "word break": { "prefix": "wb", "body": ["word-break: ${1:break-word};", "$0"], "description": "Word break" },
+  "word wrap": { "prefix": "ww", "body": ["word-wrap: ${1:break-word};", "$0"], "description": "Word wrap" },
+  "font style italic": { "prefix": "fsi", "body": ["font-style: italic;", "$0"], "description": "Font style italic" },
+  "font style normal": { "prefix": "fsn", "body": ["font-style: normal;", "$0"], "description": "Font style normal" },
+  "font variant": { "prefix": "fv", "body": ["font-variant: ${1:small-caps};", "$0"], "description": "Font variant" },
+  "text decoration underline": { "prefix": "tdu", "body": ["text-decoration: underline;", "$0"], "description": "Text decoration underline" },
+  "text decoration line-through": { "prefix": "tdl", "body": ["text-decoration: line-through;", "$0"], "description": "Text decoration line-through" },
+  "vertical align": { "prefix": "va", "body": ["vertical-align: ${1:middle};", "$0"], "description": "Vertical align" },
+  "vertical align middle": { "prefix": "vam", "body": ["vertical-align: middle;", "$0"], "description": "Vertical align middle" },
+  "vertical align top": { "prefix": "vat", "body": ["vertical-align: top;", "$0"], "description": "Vertical align top" },
+  "vertical align bottom": { "prefix": "vab", "body": ["vertical-align: bottom;", "$0"], "description": "Vertical align bottom" },
+  "cursor": { "prefix": "cur", "body": ["cursor: ${1:pointer};", "$0"], "description": "Cursor" },
+  "cursor grab": { "prefix": "cg", "body": ["cursor: grab;", "$0"], "description": "Cursor grab" },
+  "cursor not-allowed": { "prefix": "cna", "body": ["cursor: not-allowed;", "$0"], "description": "Cursor not allowed" },
+  "pointer events auto": { "prefix": "pea", "body": ["pointer-events: auto;", "$0"], "description": "Pointer events auto" },
+  "background": { "prefix": "bgd", "body": ["background: ${1:#fff};", "$0"], "description": "Background shorthand" },
+  "background clip": { "prefix": "bgcl", "body": ["background-clip: ${1:padding-box};", "$0"], "description": "Background clip" },
+  "background origin": { "prefix": "bgo", "body": ["background-origin: ${1:padding-box};", "$0"], "description": "Background origin" },
+  "background attachment": { "prefix": "bga", "body": ["background-attachment: ${1:fixed};", "$0"], "description": "Background attachment" },
+  "background blend mode": { "prefix": "bgbm", "body": ["background-blend-mode: ${1:multiply};", "$0"], "description": "Background blend mode" },
+  "linear gradient": { "prefix": "lg", "body": ["background: linear-gradient(${1:to right}, ${2:#fff}, ${3:#000});", "$0"], "description": "Linear gradient" },
+  "radial gradient": { "prefix": "rg", "body": ["background: radial-gradient(${1:circle}, ${2:#fff}, ${3:#000});", "$0"], "description": "Radial gradient" },
+  "clip path": { "prefix": "clp", "body": ["clip-path: ${1:circle(50%)};", "$0"], "description": "Clip path" },
+  "mask": { "prefix": "msk", "body": ["mask: ${1:url('mask.svg')};", "$0"], "description": "Mask" },
+  "transform origin": { "prefix": "tro", "body": ["transform: transform-origin: ${1:center center};", "$0"], "description": "Transform origin" },
+  "transform skew": { "prefix": "trsk", "body": ["transform: skew(${1:10deg}, ${2:10deg});", "$0"], "description": "Transform skew" },
+  "backface visibility": { "prefix": "bfv", "body": ["backface-visibility: ${1:hidden};", "$0"], "description": "Backface visibility" },
+  "perspective": { "prefix": "prsp", "body": ["perspective: ${1:1000px};", "$0"], "description": "Perspective" },
+  "animation": { "prefix": "anim", "body": ["animation: ${1:name} ${2:1s} ${3:ease} ${4:infinite};", "$0"], "description": "Animation" },
+  "animation name": { "prefix": "animn", "body": ["animation-name: ${1:name};", "$0"], "description": "Animation name" },
+  "animation duration": { "prefix": "animd", "body": ["animation-duration: ${1:1s};", "$0"], "description": "Animation duration" },
+  "animation delay": { "prefix": "animdl", "body": ["animation-delay: ${1:0s};", "$0"], "description": "Animation delay" },
+  "animation iteration": { "prefix": "animi", "body": ["animation-iteration-count: ${1:infinite};", "$0"], "description": "Animation iteration count" },
+  "animation direction": { "prefix": "animdr", "body": ["animation-direction: ${1:alternate};", "$0"], "description": "Animation direction" },
+  "animation fill mode": { "prefix": "animf", "body": ["animation-fill-mode: ${1:forwards};", "$0"], "description": "Animation fill mode" },
+  "animation play state": { "prefix": "animp", "body": ["animation-play-state: ${1:paused};", "$0"], "description": "Animation play state" },
+  "keyframes": { "prefix": "kf", "body": ["@keyframes ${1:name} {", "    0% { ${2} }", "    100% { ${3} }", "}", "$0"], "description": "Keyframes animation" },
+  "transition property": { "prefix": "trnp", "body": ["transition-property: ${1:all};", "$0"], "description": "Transition property" },
+  "transition duration": { "prefix": "trnd", "body": ["transition-duration: ${1:0.3s};", "$0"], "description": "Transition duration" },
+  "transition delay": { "prefix": "trndl", "body": ["transition-delay: ${1:0s};", "$0"], "description": "Transition delay" },
+  "transition timing": { "prefix": "trnt", "body": ["transition-timing-function: ${1:ease};", "$0"], "description": "Transition timing function" },
+  "filter": { "prefix": "flt", "body": ["filter: ${1:blur(4px)};", "$0"], "description": "Filter" },
+  "filter contrast": { "prefix": "fco", "body": ["filter: contrast(${1:1.2});", "$0"], "description": "Filter contrast" },
+  "filter saturate": { "prefix": "fsa", "body": ["filter: saturate(${1:1.5});", "$0"], "description": "Filter saturate" },
+  "filter hue rotate": { "prefix": "fhr", "body": ["filter: hue-rotate(${1:90deg});", "$0"], "description": "Filter hue rotate" },
+  "filter invert": { "prefix": "fin", "body": ["filter: invert(${1:100%});", "$0"], "description": "Filter invert" },
+  "filter sepia": { "prefix": "fse", "body": ["filter: sepia(${1:100%});", "$0"], "description": "Filter sepia" },
+  "filter drop shadow": { "prefix": "fds", "body": ["filter: drop-shadow(${1:0 2px 4px rgba(0,0,0,0.3)});", "$0"], "description": "Filter drop shadow" },
+  "backdrop filter": { "prefix": "bdf", "body": ["backdrop-filter: ${1:blur(10px)};", "$0"], "description": "Backdrop filter" },
+  "mix blend mode": { "prefix": "mbm", "body": ["mix-blend-mode: ${1:multiply};", "$0"], "description": "Mix blend mode" },
+  "isolation": { "prefix": "iso", "body": ["isolation: ${1:isolate};", "$0"], "description": "Isolation" }
+}

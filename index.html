@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Snippets & Shortcuts Hub</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <i class="ri-code-box-line header-icon"></i>
+                <h1 class="header-title">Code Snippets Hub</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <i class="ri-search-line search-icon"></i>
+                    <input type="text" class="search-input" id="globalSearch" placeholder="Search snippets...">
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="ri-moon-line"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Languages</h3>
+                    <div class="language-list" id="languageList">
+                        <button class="language-btn active" data-language="js">
+                            <i class="ri-javascript-line"></i>
+                            <span>JavaScript</span>
+                            <span class="badge" id="badge-js">0</span>
+                        </button>
+                        <button class="language-btn" data-language="jsDom">
+                            <i class="ri-javascript-line"></i>
+                            <span>JavaScript - dom</span>
+                            <span class="badge" id="badge-jsDom">0</span>
+                        </button>
+                        <button class="language-btn" data-language="react">
+                            <i class="ri-reactjs-line"></i>
+                            <span>React</span>
+                            <span class="badge" id="badge-react">0</span>
+                        </button>
+                        <button class="language-btn" data-language="css">
+                            <i class="ri-css3-line"></i>
+                            <span>CSS</span>
+                            <span class="badge" id="badge-css">0</span>
+                        </button>
+                        <button class="language-btn" data-language="node">
+                            <i class="ri-nodejs-line"></i>
+                            <span>Node/Express</span>
+                            <span class="badge" id="badge-node">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Categories</h3>
+                    <div class="category-list" id="categoryList">
+                        <!-- Categories will be populated dynamically -->
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3 class="sidebar-title">Favorites</h3>
+                    <div class="favorites-count" id="favoritesCount">
+                        <i class="ri-heart-line"></i>
+                        <span>0 saved</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content">
+                <div class="content-header">
+                    <div class="breadcrumb" id="breadcrumb">
+                        <span class="breadcrumb-item">JavaScript</span>
+                        <i class="ri-arrow-right-s-line"></i>
+                        <span class="breadcrumb-item">All Snippets</span>
+                    </div>
+                    <div class="content-actions">
+                        <div class="view-toggle" id="viewToggle">
+                            <button class="view-btn active" data-view="grid">
+                                <i class="ri-grid-line"></i>
+                            </button>
+                            <button class="view-btn" data-view="list">
+                                <i class="ri-list-check"></i>
+                            </button>
+                        </div>
+                        <div class="filter-dropdown">
+                            <button class="filter-btn" id="filterBtn">
+                                <i class="ri-filter-3-line"></i>
+                                <span>Filter</span>
+                            </button>
+                            <div class="filter-menu" id="filterMenu">
+                                <label class="filter-option">
+                                    <input type="checkbox" id="filterFavorites">
+                                    <span>Favorites only</span>
+                                </label>
+                                <label class="filter-option">
+                                    <input type="checkbox" id="filterPracticed">
+                                    <span>Practiced</span>
+                                </label>
+                                <div class="filter-divider"></div>
+                                <label class="filter-option">
+                                    <span>Sort by:</span>
+                                </label>
+                                <select class="filter-select" id="sortBy">
+                                    <option value="name">Name (A-Z)</option>
+                                    <option value="recent">Recently added</option>
+                                    <option value="popular">Most used</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snippets-container" id="snippetsContainer">
+                    <!-- Snippets will be populated here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Snippet Detail Modal -->
+    <div class="modal" id="snippetModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-section">
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <span class="modal-prefix" id="modalPrefix"></span>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-action-btn" id="modalFavorite">
+                        <i class="ri-heart-line"></i>
+                    </button>
+                    <button class="modal-action-btn" id="modalCopy">
+                        <i class="ri-file-copy-line"></i>
+                    </button>
+                    <button class="modal-close" id="modalClose">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="modal-tab active" data-tab="code">
+                        <i class="ri-code-line"></i>
+                        <span>Code</span>
+                    </button>
+                    <button class="modal-tab" data-tab="preview">
+                        <i class="ri-eye-line"></i>
+                        <span>Preview</span>
+                    </button>
+                    <button class="modal-tab" data-tab="practice">
+                        <i class="ri-keyboard-line"></i>
+                        <span>Practice</span>
+                    </button>
+                </div>
+
+                <div class="modal-content-area">
+                    <div class="tab-content active" id="tabCode">
+                        <div class="code-header">
+                            <span class="code-language" id="codeLanguage"></span>
+                            <button class="copy-code-btn" id="copyCodeBtn">
+                                <i class="ri-file-copy-line"></i>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                        <pre class="code-block"><code id="codeContent"></code></pre>
+                        <div class="code-description" id="codeDescription"></div>
+                    </div>
+
+                    <div class="tab-content" id="tabPreview">
+                        <div class="preview-container">
+                            <h4 class="preview-title">How it works in VS Code:</h4>
+                            <div class="preview-steps">
+                                <div class="preview-step">
+                                    <span class="step-number">1</span>
+                                    <span class="step-text">Type the prefix: <code id="previewPrefix"></code></span>
+                                </div>
+                                <div class="preview-step">
+                                    <span class="step-number">2</span>
+                                    <span class="step-text">Press <kbd>Tab</kbd> or <kbd>Enter</kbd></span>
+                                </div>
+                                <div class="preview-step">
+                                    <span class="step-number">3</span>
+                                    <span class="step-text">Code snippet will expand automatically</span>
+                                </div>
+                            </div>
+                            <div class="preview-demo">
+                                <h5>Expected Output:</h5>
+                                <pre class="preview-output"><code id="previewOutput"></code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tabPractice">
+                        <div class="practice-container">
+                            <div class="practice-header">
+                                <h4>Practice Mode</h4>
+                                <button class="practice-reset" id="practiceReset">
+                                    <i class="ri-refresh-line"></i>
+                                    Reset
+                                </button>
+                            </div>
+                            <div class="practice-instructions">
+                                <p>Type the prefix to practice: <strong id="practicePrefix"></strong></p>
+                                <div class="practice-stats">
+                                    <span class="stat-item">
+                                        <i class="ri-time-line"></i>
+                                        <span id="practiceTime">0s</span>
+                                    </span>
+                                    <span class="stat-item">
+                                        <i class="ri-check-line"></i>
+                                        <span id="practiceAccuracy">0%</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="practice-input-container">
+                                <input type="text" class="practice-input" id="practiceInput"
+                                    placeholder="Start typing..." autocomplete="off">
+                                <div class="practice-feedback" id="practiceFeedback"></div>
+                            </div>
+                            <div class="practice-result" id="practiceResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
